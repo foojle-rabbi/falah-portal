@@ -150,7 +150,7 @@ const TABS=[['home','Home','home'],['exams','Exams','cal'],['archive','Archive',
 const on=p=>V.p===p||(p==='exams'&&['exam','notice'].includes(V.p))||(p==='students'&&V.p==='stu');
 const nav=()=>`<nav><span class=br>${CENTER}</span>${TABS.map(([p,t,i])=>`<button class="${on(p)?'on':''}" onclick="tab('${p}')">${ic(i,20)}<span>${t}</span></button>`).join('')}</nav>`;
 function render(){fillBl();$('#app').innerHTML=nav()+'<main>'+({home:pHome,exams:pExams,archive:pArchive,exam:pExam,notice:pNotice,students:pStudents,stu:pStu,set:pSet}[V.p])()+'</main>';
-if(V.p==='exam')['c','m'].forEach(i=>{const x=$('#'+i);if(x)x.onkeydown=ev=>ev.key==='Enter'&&addRow()});if(V.p==='students')list();if(V.p==='archive')arch();tick()}
+if(V.p==='exam')['c','m'].forEach(i=>{const x=$('#'+i);if(x)x.onkeydown=ev=>{if(ev.key==='Enter')addRow()}});if(V.p==='students')list();if(V.p==='archive')arch();tick()}
 const dayTxt=n=>n<0?'':n===0?'আজ':n===1?'আগামীকাল':bn(n)+' দিন বাকি';
 const tick=()=>{const c=$('#ck');if(c){const d=new Date();c.textContent=btime(d.getHours()+':'+d.getMinutes())}};setInterval(tick,15000);
 function pHome(){const T=today(),mo=T.slice(0,7),tk=taken(),td=S.exams.filter(e=>e.date===T).sort((a,b)=>(a.time||'').localeCompare(b.time||'')),nx=upc().find(e=>e.date>T),
