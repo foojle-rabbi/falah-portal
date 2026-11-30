@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>রেজাল্ট পোর্টাল – ফালাহ কোচিং সেন্টার</title>
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>রেজাল্ট পোর্টাল – ফালাহ কোচিং সেন্টার</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Tiro+Bangla&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -57,6 +57,26 @@ dialog{border:0;border-radius:18px;width:min(92vw,440px);padding:18px}dialog::ba
 #card .hd{padding:34px 18px 36px}#card .rs{margin:-8px 0 16px}
 #card .rs span{background:linear-gradient(180deg,#fff,#f3ead0);color:var(--n);border:2px solid var(--g);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--g),0 6px 14px #0003}#card .rs span:before,#card .rs span:after{color:var(--g)}
 #ncard{font-family:'Noto Sans Bengali','Poppins',sans-serif}#ncard .nh h1{font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:32px}
+
+.fw{width:100%;overflow:hidden}.fw.zm{overflow-x:auto}.fi{transform-origin:0 0;width:max-content;margin:0 auto}.fw.zm .fi{margin:0}
+#ncard{min-height:800px;display:flex;flex-direction:column}#ncard .nb{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 38px}
+#ncard .np{font-size:23px;line-height:1.95}#ncard .rib{font-size:24px;padding:8px 30px}#ncard .nc span{font-size:17px}#ncard .ne{font-size:20px}#ncard .sig div{font-size:15px}
+#card th,#card td{font-size:15px}#card .meta b{font-size:15px}
+.pg{flex-wrap:wrap}nav{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+@media(min-width:760px){.zh{display:none}}
+@media(max-width:720px){nav{padding-bottom:max(4px,env(safe-area-inset-bottom))}}
+@media(max-width:480px){main{padding:12px}.card,.it{padding:12px}.pg h2{font-size:20px}.pg>i{width:40px;height:40px}.bar{gap:6px}.stats b{font-size:19px}.hero{padding:22px 14px 16px;border-radius:20px}.row{flex-direction:column}.sg{grid-template-columns:repeat(2,1fr)}.dtrow span{font-size:12px;padding:4px 10px}}
+.lg{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;position:relative;overflow:hidden;color:#fff;background:#355c8a}
+.lbg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.gl{position:relative;z-index:1;width:min(100%,400px);padding:34px 26px 28px;border-radius:30px;border:1.5px solid #ffffff66;background:linear-gradient(160deg,#0b254588,#0b254566);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 20px 50px #0006,inset 0 1px 0 #ffffff55}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gl{background:#0b2545e6}}
+.gl h1{margin:0;font:400 30px/1.25 'Tiro Bangla','Hind Siliguri',serif;text-shadow:0 2px 10px #0005}.gl .sb{margin:6px 0 24px;font-size:14px;opacity:.9}
+.gi{position:relative;margin-bottom:14px}.gi input{background:#ffffff1f;border:1.5px solid #ffffff55;color:#fff;border-radius:16px;padding:15px 48px 15px 16px;font-size:16px}
+.gi input::placeholder{color:#ffffffc0}.gi input:focus{outline:0;border-color:#fff;background:#ffffff2e}
+.gi input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 9999s}
+.gi button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:#fff;padding:8px;opacity:.9}
+.gb{width:100%;margin-top:6px;border:0;border-radius:16px;padding:15px;font-size:17px;font-weight:600;color:#fff;background:linear-gradient(90deg,#7fb2d0,#3f6f8a);box-shadow:0 8px 20px #0004}.gb:disabled{opacity:.7}
+.ge{margin:14px 0 0;font-size:14px;color:#ffd5d5;text-align:center;min-height:20px}.gf2{margin-top:10px;text-align:center;font-size:12px;opacity:.8}
 </style></head><body>
 <div id="app"></div><dialog id="dlg"></dialog><dialog id="dlg2"></dialog><datalist id="bl"></datalist>
 <datalist id="subs"><option>গণিত<option>ইংরেজি প্রথম পত্র<option>ইংরেজি দ্বিতীয় পত্র<option>পদার্থবিজ্ঞান<option>রসায়ন<option>উচ্চতর গণিত<option>তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</datalist>
@@ -150,7 +170,7 @@ const TABS=[['home','Home','home'],['exams','Exams','cal'],['archive','Archive',
 const on=p=>V.p===p||(p==='exams'&&['exam','notice'].includes(V.p))||(p==='students'&&V.p==='stu');
 const nav=()=>`<nav><span class=br>${CENTER}</span>${TABS.map(([p,t,i])=>`<button class="${on(p)?'on':''}" onclick="tab('${p}')">${ic(i,20)}<span>${t}</span></button>`).join('')}</nav>`;
 function render(){fillBl();$('#app').innerHTML=nav()+'<main>'+({home:pHome,exams:pExams,archive:pArchive,exam:pExam,notice:pNotice,students:pStudents,stu:pStu,set:pSet}[V.p])()+'</main>';
-if(V.p==='exam')['c','m'].forEach(i=>{const x=$('#'+i);if(x)x.onkeydown=ev=>{if(ev.key==='Enter')addRow()}});if(V.p==='students')list();if(V.p==='archive')arch();tick()}
+if(V.p==='exam')['c','m'].forEach(i=>{const x=$('#'+i);if(x)x.onkeydown=ev=>{if(ev.key==='Enter')addRow()}});if(V.p==='students')list();if(V.p==='archive')arch();tick();fitAll()}
 const dayTxt=n=>n<0?'':n===0?'আজ':n===1?'আগামীকাল':bn(n)+' দিন বাকি';
 const tick=()=>{const c=$('#ck');if(c){const d=new Date();c.textContent=btime(d.getHours()+':'+d.getMinutes())}};setInterval(tick,15000);
 function pHome(){const T=today(),mo=T.slice(0,7),tk=taken(),td=S.exams.filter(e=>e.date===T).sort((a,b)=>(a.time||'').localeCompare(b.time||'')),nx=upc().find(e=>e.date>T),
@@ -187,7 +207,7 @@ const list=[...e.rows].reverse().map(r=>{const s=st(r.sid);return `<div class=it
 return bar+head+`<div class=card><div class=ahd>${ic('plus',16)} Add marks <span id=hint></span></div>
 <div class=ar><input id=n list=nl placeholder="Student name" autocomplete=off oninput="hint()" onchange="pick()" onkeydown="nameKey(event)"><datalist id=nl>${opts}</datalist><button class=pr id=ab onclick="addRow()">${ic('check',16)} Add</button></div>
 <div class=mrow>${e.cq?`<input id=c type=text inputmode=decimal data-num autocomplete=off placeholder="CQ / ${e.cq}">`:''}${e.mcq?`<input id=m type=text inputmode=decimal data-num autocomplete=off placeholder="MCQ / ${e.mcq}">`:''}<select id=k>${clsOpts(e).map(c=>`<option value="${c}">${CN[c]}</option>`).join('')}</select><label class=ck><input type=checkbox id=a onchange="tg()"> Absent</label></div></div>
-<div class=card><div class=bar style="margin-top:0"><b style="flex:1">Report card</b><button class=pr onclick="pdf()">${ic('dl',16)} PDF</button><button onclick="saveImg('#card',safe(ex().subject+'-'+ex().date))">${ic('dl',16)} Image</button><button class=ic onclick="saveImg('#card',safe(ex().subject+'-'+ex().date),1)">${ic('share',16)}</button></div><div class=sc><div id=card>${card(e,c)}</div></div></div>
+<div class=card><div class=bar style="margin-top:0"><b style="flex:1">Report card</b><button class=pr onclick="pdf()">${ic('dl',16)} PDF</button><button onclick="saveImg('#card',safe(ex().subject+'-'+ex().date))">${ic('dl',16)} Image</button><button class=ic onclick="saveImg('#card',safe(ex().subject+'-'+ex().date),1)">${ic('share',16)}</button></div><div class=fw id=fwc onclick="this.classList.toggle('zm');fitAll()"><div class=fi><div id=card>${card(e,c)}</div></div></div><p class="mt zh" style="margin:6px 0 0">রেজাল্ট বড় করে দেখতে কার্ডে ট্যাপ করুন (আবার ট্যাপে ছোট)।</p></div>
 <details class=card><summary>Entries (${e.rows.length})</summary>${list||'<p class=mt>এখনো কেউ নেই।</p>'}</details>`}
 const tg=()=>['c','m'].forEach(i=>{const x=$('#'+i);if(x)x.disabled=$('#a').checked});
 function hint(){const v=$('#n').value,s=find(v);$('#hint').innerHTML=s?`${ic('check',14)} ${h(s.batch)}`:'';if(s&&$('#k')&&[...$('#k').options].some(o=>o.value==s.cls))$('#k').value=s.cls}
@@ -207,7 +227,9 @@ if(!e.batches.includes(s.batch))e.batches.push(s.batch);
 const ix=e.rows.findIndex(x=>x.sid===s.id);ix<0?e.rows.push(r):e.rows[ix]=r;ED=null;save();render();$('#n').focus()}
 function editRow(id){const r=ex().rows.find(x=>x.sid===id);ED=id;$('#n').value=lab(st(id));$('#a').checked=r.abs;$('#k').value=r.cls||st(id).cls;if($('#c'))$('#c').value=r.cq;if($('#m'))$('#m').value=r.mcq;tg();$('#ab').textContent='Update';scrollTo(0,0)}
 function delRow(id){sure('এই এন্ট্রি মুছবেন?',()=>{const e=ex();e.rows=e.rows.filter(r=>r.sid!==id);save();render()},'Delete')}
-const shot=q=>html2canvas($(q),{scale:2,backgroundColor:'#fff'});
+function fitAll(){document.querySelectorAll('.fw').forEach(w=>{const i=w.firstElementChild,z=w.classList.contains('zm');i.style.transform='none';const s=z?1:Math.min(1,w.clientWidth/i.offsetWidth);i.style.transform=s<1?`scale(${s})`:'none';w.style.height=z?'auto':i.offsetHeight*s+'px'})}
+addEventListener('resize',fitAll);document.fonts&&document.fonts.ready.then(fitAll);
+const shot=q=>{const el=$(q),fi=el.closest('.fi'),fw=el.closest('.fw'),t=fi&&fi.style.transform,o=fw&&fw.style.overflow;if(fi){fi.style.transform='none';fw.style.overflow='visible'}return html2canvas(el,{scale:2,backgroundColor:'#fff'}).finally(()=>{if(fi){fi.style.transform=t;fw.style.overflow=o}})};
 async function saveImg(q,name,share){const c=await shot(q);c.toBlob(b=>{const f=new File([b],name+'.png',{type:'image/png'});if(share&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else dl(URL.createObjectURL(b),f.name)})}
 async function pdf(){const e=ex(),c=await shot('#card'),d=new jspdf.jsPDF('p','mm','a4'),w=190,ph=c.width*277/w;let y=0;
 while(y<c.height){const s=document.createElement('canvas');s.width=c.width;s.height=Math.min(ph,c.height-y);s.getContext('2d').drawImage(c,0,y,c.width,s.height,0,0,c.width,s.height);if(y)d.addPage();d.addImage(s.toDataURL('image/jpeg',.95),'JPEG',10,10,w,s.height*w/c.width);y+=ph}
@@ -233,9 +255,9 @@ const mdHtml=s=>h(s).replace(/\*\*(.+?)\*\*/g,'<span class=hl>$1</span>');
 function pNotice(){const e=ex(),k=V.k||(hasC(e)?'c':'n'),n=nbody(e,k),ch=nchips(e,k);
 return `<div class=bar><button class=ic onclick="back()">${ic('back')}</button><button class=pr onclick="copyN()">${ic('copy',16)} Copy text</button><button onclick="saveImg('#ncard','notice-'+safe(ex().subject+'-'+ex().date))">${ic('dl',16)} Image</button><button class=ic onclick="saveImg('#ncard','notice-'+safe(ex().subject+'-'+ex().date),1)">${ic('share',16)}</button></div>
 ${ph('bell','Notice',h(e.subject))}${hasC(e)?`<div class=bar><button class="${k==='n'?'pr':''}" onclick="V.k='n';render()">Normal notice</button><button class="${k==='c'?'pr':''}" onclick="V.k='c';render()">Change notice</button></div>`:''}
-<div class=sc><div id=ncard><div class=nh><h1>${CENTER}</h1><div class=orn2><span>${MOTTO}</span></div></div><div class=nb><span class=rib>${n.title}</span><p class=np>${mdHtml(n.md)}</p>
+<div class=fw><div class=fi><div id=ncard><div class=nh><h1>${CENTER}</h1><div class=orn2><span>${MOTTO}</span></div></div><div class=nb><span class=rib>${n.title}</span><p class=np>${mdHtml(n.md)}</p>
 <div class=nc>${ch.map(([i,t])=>`<span>${ic(i,15)} ${t}</span>`).join('')}</div>
-<p class=ne>${NEND}</p><div class=ft><div class=sig>${sigImg()}<div>স্বাক্ষর</div></div></div></div><div class=bot></div></div></div>`}
+<p class=ne>${NEND}</p><div class=ft><div class=sig>${sigImg()}<div>স্বাক্ষর</div></div></div></div><div class=bot></div></div></div></div>`}
 async function copyN(){const e=ex(),k=V.k||(hasC(e)?'c':'n'),n=nbody(e,k),t='📢 '+n.title+'\n'+CENTER+'\n\n'+n.md.replace(/\*\*/g,'')+'\n\n'+NEND;
 try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}notify('কপি হয়েছে।')}
 function pStudents(){const o=(v,x,l)=>`<option value="${h(x)}" ${v==x?'selected':''}>${h(l||x)}</option>`;
@@ -269,9 +291,15 @@ function rs(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload
 function csv(){const L=[['তারিখ','বিষয়','শিক্ষার্থী','ক্লাস','ব্যাচ','জেন্ডার','CQ','MCQ','মোট','পূর্ণমান','গ্রেড']];
 S.exams.forEach(e=>{const c=calc(e);[...c.pres,...c.abs].forEach(r=>L.push([e.date,e.subject,r.st.name,cn(r.cls),r.st.batch,r.st.gender,r.cq,r.mcq,r.abs?'অনুপস্থিত':r.t,c.full,r.g]))});
 dl(URL.createObjectURL(new Blob(['\ufeff'+L.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'})),'falah-backup.csv')}
-function loginUI(m){$('#app').innerHTML=`<main style="max-width:420px"><div class=hero><h1>${CENTER}</h1><div class=rp>রেজাল্ট পোর্টাল</div></div><div class=card><div class=f><span>Email</span><input id=em type=email></div><div class=f><span>Password</span><input id=pw type=password></div><button class=pr onclick="login()" style="width:100%">Log in</button><p class=mt>${h(m||'')}</p></div></main>`}
-async function login(){try{await sb.auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value);boot()}catch(e){loginUI(e.message)}}
+const EYE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+function loginUI(m,em){$('#app').innerHTML=`<div class=lg><svg class=lbg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id=sk x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b7fb3"/><stop offset=".45" stop-color="#8da6cc"/><stop offset=".62" stop-color="#e9b79a"/><stop offset=".7" stop-color="#9fb2d2"/><stop offset="1" stop-color="#6d86ad"/></linearGradient></defs><rect width="400" height="800" fill="url(#sk)"/><path d="M0 470l60-50 50 30 70-60 60 50 60-40 100 70v330H0z" fill="#7f96bd" opacity=".75"/><path d="M0 520l80-40 70 35 80-55 70 45 100-30v325H0z" fill="#5d78a3"/><path d="M0 600c80-40 150-20 230-45s120-20 170-5v250H0z" fill="#dfe8f5"/><path d="M0 680c90-35 170-10 260-30s100-10 140 0v150H0z" fill="#f4f8fd"/><g fill="#23405f"><path d="M40 560l14 40H26zM40 580l18 46H22zM40 604l22 56H18z"/><path d="M88 600l12 34H76zM88 618l15 40H73z"/></g></svg>
+<form class=gl onsubmit="login();return false"><h1>${CENTER}</h1><p class=sb>রেজাল্ট পোর্টালে লগইন করুন</p>
+<div class=gi><input id=em type=email placeholder="ইমেইল" autocomplete=username value="${h(em||'')}" required></div>
+<div class=gi><input id=pw type=password placeholder="পাসওয়ার্ড" autocomplete=current-password required><button type=button aria-label="show password" onclick="const p=$('#pw');p.type=p.type==='password'?'text':'password'">${EYE}</button></div>
+<button class=gb id=lb type=submit>লগইন</button><p class=ge>${h(m||'')}</p><div class=gf2>${MOTTO}</div></form></div>`}
+async function login(){const em=$('#em').value.trim(),b=$('#lb');b.disabled=true;b.textContent='অপেক্ষা করুন…';try{await sb.auth.signInWithEmailAndPassword(em,$('#pw').value);boot()}catch(e){loginUI(/credential|password|user-not-found/.test(e.code||e.message)?'ইমেইল বা পাসওয়ার্ড ঠিক নয়।':e.message,em)}}
 async function out(){await sb.auth.signOut();location.reload()}
 async function boot(){if(sb){const u=await new Promise(r=>{const un=sb.auth.onAuthStateChanged(x=>{un();r(x)})});if(!u)return loginUI()}await load();S.exams.forEach(e=>{e.subject=SUB[e.subject]||e.subject});render()}
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 boot();
 </script></body></html>
