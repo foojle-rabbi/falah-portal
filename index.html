@@ -459,7 +459,7 @@ ${k==='c'&&hasC(e)?`<div class=nc>${ch.map(([i,t])=>{const p=t.split(', ');retur
 async function copyN(){const e=ex(),k=V.k||(hasC(e)?'c':'n'),n=nbody(e,k),t='📢 '+n.title+'\n'+CENTER+'\n\n'+n.md.replace(/\*\*/g,'')+'\n\n'+NEND;
 try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}notify('কপি হয়েছে।')}
 function pStudents(){const o=(v,x,l)=>`<option value="${h(x)}" ${v==x?'selected':''}>${h(l||x)}</option>`;
-return ph('users','Students','Profiles and classes',`<button class=pr onclick="addStu()">${ic('plus',16)} New</button>`)+`<div class="row frow"><select onchange="F.g=this.value;list()"><option value="">All genders</option>${o(F.g,'ছেলে')}${o(F.g,'মেয়ে')}</select><select onchange="F.c=this.value;list()"><option value="">All classes</option>${[9,10,11,12].map(c=>o(F.c,c,CN[c])).join('')}</select><select onchange="F.b=this.value;list()"><option value="">All batches</option>${S.batches.map(b=>o(F.b,b)).join('')}</select></div><div class="hhs student-search"><input id=stSearch placeholder="শিক্ষার্থী খুঁজুন…" autocomplete=off value="${h(F.q)}" oninput="F.q=this.value;list();fxStudentSearch()" onkeydown="fxStudentSearchKey(event)"><div id=stSearchResults class=sg></div></div><p class=mt id=cnt></p><div id=sl></div>`}
+return ph('users','Students','Profiles and classes',`<button class=pr onclick="addStu()">${ic('plus',16)} New</button>`)+`<div class="row frow"><select onchange="F.g=this.value;window.list()"><option value="">All genders</option>${o(F.g,'ছেলে')}${o(F.g,'মেয়ে')}</select><select onchange="F.c=this.value;window.list()"><option value="">All classes</option>${[9,10,11,12].map(c=>o(F.c,c,CN[c])).join('')}</select><select onchange="F.b=this.value;window.list()"><option value="">All batches</option>${S.batches.map(b=>o(F.b,b)).join('')}</select></div><div class="hhs student-search"><input id=stSearch placeholder="শিক্ষার্থী খুঁজুন…" autocomplete=off value="${h(F.q)}" oninput="F.q=this.value;window.list();fxStudentSearch()" onkeydown="fxStudentSearchKey(event)"><div id=stSearchResults class=sg></div></div><p class=mt id=cnt></p><div id=sl></div>`}
 function list(){const L=S.students.filter(s=>(!F.g||s.gender===F.g)&&(!F.c||s.cls==F.c)&&(!F.b||s.batch===F.b)&&F.q.toLowerCase().split(/\s+/).filter(Boolean).every(t=>(s.name+' '+cn(s.cls)+' '+s.batch+' '+s.gender).toLowerCase().includes(t))).sort((a,b)=>a.name.localeCompare(b.name));
 $('#cnt').textContent=L.length+' students';$('#sl').innerHTML=L.map(s=>`<div class=it onclick="go('stu','${s.id}')">${av(s.gender,40)}<div style="flex:1"><b>${h(s.name)}</b><div class=mt>${cn(s.cls)} · ${h(s.batch)}${s.done?' · Completed':''}</div></div></div>`).join('')||'<p class=mt>কেউ নেই।</p>'}
 const stuFields=[{k:'name',l:'Name'},{k:'gender',l:'Gender',t:'sel',o:['ছেলে','মেয়ে']},{k:'cls',l:'Class',t:'sel',o:[9,10,11,12],n:CN},{k:'batch',l:'Batch',ls:'bl'},{k:'cb',l:'Coaching Batch (optional)'}];
@@ -1267,4 +1267,9 @@ if($('nav'))window.render();
 #dlg.nsd .nsd-row{display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:14px;align-items:end}
 #dlg.nsd .nsd-row>.f{margin-top:0;min-width:0}
 #dlg.nsd .nsd-row .nsd-seg button{min-width:62px}
+
+#dlg.nsd input:not([type=checkbox]){height:50px}
+.nsd-seg{box-sizing:border-box;height:50px}
+.nsd-seg button{height:100%}
+#dlg.nsd .nsd-row{align-items:end}
 </style>
