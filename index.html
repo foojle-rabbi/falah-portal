@@ -674,16 +674,18 @@ window.fxStudentSearchKey=function(ev){const b=$('#stSearchResults'),items=b?[..
 /* ---------- পরীক্ষার পেজ: নাম সার্চ ---------- */
 const cands=q=>{q=q.trim().toLowerCase();if(!q)return[];const e=ex();
  const sc=s=>{const n=s.name.toLowerCase();return n===q?0:n.startsWith(q)?1:n.includes(q)?2:lab(s).toLowerCase().includes(q)?3:9};
- return S.students.filter(s=>!s.done&&sc(s)<9).sort((a,b)=>(sc(a)-sc(b))||((e.batches.includes(b.batch)?1:0)-(e.batches.includes(a.batch)?1:0))||a.name.localeCompare(b.name)).slice(0,8)};
+ const strict=window.ALLB!==e.id;
+ return S.students.filter(s=>!s.done&&(!strict||e.batches.includes(s.batch))&&sc(s)<9).sort((a,b)=>(sc(a)-sc(b))||((e.batches.includes(b.batch)?1:0)-(e.batches.includes(a.batch)?1:0))||a.name.localeCompare(b.name)).slice(0,8)};
 const isAdded=id=>ex().rows.some(r=>r.sid===id)&&ED!==id;
 function sug(){const sg=$('#sg');if(!sg)return;const q=$('#n').value;
  if(!q.trim()||find(q)){sg.style.display='none';return}
  const L=cands(q);
- sg.innerHTML=L.map((s,i)=>`<button type=button class="sgi${i?'':' on'}${isAdded(s.id)?' ad':''}" data-id="${s.id}">${av(s.gender,30)}<span><b>${h(s.name)}</b><small>${cn(s.cls)} · ${h(s.batch)}</small></span>${isAdded(s.id)?'<em>যোগ হয়েছে</em>':''}</button>`).join('')||`<div class=sgn>"${h(q.trim())}" নামে কেউ নেই। নতুন হলে + Student চাপুন।</div>`;
+ const _e=ex(),_strict=window.ALLB!==_e.id,_ft=`<button type=button class=sgx onmousedown="event.preventDefault()">${_strict?'অন্য ব্যাচের নামও দেখান':'শুধু এই পরীক্ষার ব্যাচ দেখান'}</button>`;
+ sg.innerHTML=(L.map((s,i)=>`<button type=button class="sgi${i?'':' on'}${isAdded(s.id)?' ad':''}" data-id="${s.id}">${av(s.gender,30)}<span><b>${h(s.name)}</b><small>${cn(s.cls)} · ${h(s.batch)}</small></span>${isAdded(s.id)?'<em>যোগ হয়েছে</em>':''}</button>`).join('')||`<div class=sgn>${_strict?'এই পরীক্ষার ব্যাচে ':''}"${h(q.trim())}" নামে কেউ নেই। নতুন হলে + Student চাপুন।</div>`)+_ft;
  sg.style.display='block'}
 function selectStu(id){const s=st(id);
  if(isAdded(id)){notify('এই শিক্ষার্থী আগেই যোগ হয়েছে। এন্ট্রি তালিকা থেকে সম্পাদনা করুন।');return false}
- $('#n').value=lab(s);hint();const sg=$('#sg');if(sg)sg.style.display='none';
+ $('#n').value=lab(s);window.ALLB=null;hint();const sg=$('#sg');if(sg)sg.style.display='none';
  if(!$('#a').checked){const f=$('#c')||$('#m');f&&f.focus()}return true}
 window.hint=function(){const v=$('#n').value,s=find(v);$('#hint').innerHTML=s?`${ic('check',14)} ${h(s.batch)}`:'';
  if(s&&$('#k')&&[...$('#k').options].some(o=>o.value==s.cls))$('#k').value=s.cls;
@@ -704,6 +706,7 @@ window.addRow=function(){const v=($('#n')||{value:''}).value.trim();
  if(v&&!find(v)){const L=cands(v);if(L.length===1)$('#n').value=lab(L[0]);else if(L.length>1){sug();$('#n').focus();return}}
  return _add()};
 document.addEventListener('click',ev=>{
+ const tg=ev.target.closest&&ev.target.closest('#sg .sgx');if(tg){const e=ex();window.ALLB=window.ALLB===e.id?null:e.id;sug();const n=$('#n');n&&n.focus();return}
  const it=ev.target.closest&&ev.target.closest('#sg .sgi');if(it){selectStu(it.dataset.id);return}
  ['sg','hsr','stSearchResults'].forEach(id=>{const b=document.getElementById(id);if(b&&!b.parentNode.contains(ev.target))b.style.display='none'})});
 
@@ -1272,4 +1275,5 @@ if($('nav'))window.render();
 .nsd-seg{box-sizing:border-box;height:50px}
 .nsd-seg button{height:100%}
 #dlg.nsd .nsd-row{align-items:end}
+.sgx{display:block;width:100%;border:0;border-top:1px solid #e2e8f0;background:#f8fafc;color:#0f766e;font-size:13px;font-weight:600;padding:9px 12px;text-align:center;border-radius:0 0 10px 10px}.sgx:hover{background:#ecfdf5}
 </style>
