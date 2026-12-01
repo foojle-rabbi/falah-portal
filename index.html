@@ -241,7 +241,7 @@ const ymd=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),tod
 const left=d=>Math.round((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5);
 const CN={9:'নবম',10:'দশম',11:'একাদশ',12:'দ্বাদশ'},cn=c=>CN[c]||'–';
 const I={img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/>',chev:'M6 9l6 6 6-6',home:'M3 11l9-8 9 8M5 10v10h14V10',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',users:'M17 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M22 20v-2a4 4 0 0 0-3-3.9M16 3.1a3.5 3.5 0 0 1 0 6.8',archive:'M3 4h18v4H3zM5 8v12h14V8M10 12h4',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',edit:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0',dl:'M12 3v12M7 10l5 5 5-5M4 21h16',copy:'M9 9h11v11H9zM5 15H4V4h11v1',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',back:'M15 5l-7 7 7 7',plus:'M12 5v14M5 12h14',doc:'M6 3h9l4 4v14H6zM9 12h7M9 16h7',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',check:'M5 12l5 5 9-10',cap:'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6', 'calendar-days':'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>', 'chart-no-axes-combined':'<path d="M3 3v18h18M7 14l4-4 4 3 6-7"/><path d="M17 6h4v4"/>', 'calendar-clock':'<rect x="3" y="4" width="14" height="16" rx="2"/><path d="M7 2v4M13 2v4M3 10h14"/><circle cx="18" cy="17" r="4"/><path d="M18 15v2l1.5 1"/>', 'users-round':'<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',menu:'M4 6h16M4 12h16M4 18h16',x:'M6 6l12 12M18 6L6 18',out:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'};
-const logo=(s=40)=>`<svg width="${s}" height="${s*0.88}" viewBox="0 0 64 56" style="flex:none"><path d="M32 3 62 17 32 31 2 17z" fill="#0f7a5a"/><path d="M14 26v11c0 6 8.5 10 18 10s18-4 18-10V26L32 34z" fill="#0b2545"/><path d="M58 19v17" stroke="#d9a82b" stroke-width="2.6" stroke-linecap="round"/><rect x="55.5" y="35" width="5" height="9" rx="2" fill="#d9a82b"/></svg>`;
+const logo=(s=40)=>`<svg width="${s}" height="${s*0.88}" viewBox="0 0 64 56" style="flex:none"><path d="M32 3 62 17 32 31 2 17z" fill="#0f7a5a"/><path d="M14 26v11c0 6 8.5 10 18 10s18-4 18-10V26L32 34z" fill="#f4f8ff"/><path d="M58 19v17" stroke="#d9a82b" stroke-width="2.6" stroke-linecap="round"/><rect x="55.5" y="35" width="5" height="9" rx="2" fill="#d9a82b"/></svg>`;
 const ic=(n,s=18)=>{const v=I[n]||I.back;return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${v.startsWith('<')?v:`<path d="${v}"/>`}</svg>`};
 const ph=(i,t,s,r)=>`<div class=pg><i>${ic(i,24)}</i><div><h2>${t}</h2><p>${s||''}</p></div><div style="flex:1"></div>${r||''}</div>`;
 const chip=(i,t)=>`<span class=chip>${ic(i,14)} ${t}</span>`;
@@ -882,7 +882,101 @@ if($('nav'))window.render();
 }
 </style>
 
-</body></html>
+
+<style id="falah-desktop-navbar-horizontal-spacing">
+/* Desktop only: align the navbar's outer items with the .hh card edges.
+   The main content is centered at a maximum width of 1180px with 16px inner padding. */
+@media (min-width:900px){
+  nav{
+    padding-left:max(16px,calc((100vw - 1180px)/2 + 16px))!important;
+    padding-right:max(16px,calc((100vw - 1180px)/2 + 16px))!important;
+  }
+}
+</style>
+
+
+<style id="falah-desktop-navbar-neutral-glass-only">
+/* Desktop-only: keep the glass treatment without the heavy dark fill. */
+@media (min-width:900px){
+  nav{
+    background:linear-gradient(112deg,rgba(255,255,255,.68) 0%,rgba(239,247,252,.58) 54%,rgba(230,243,249,.62) 100%)!important;
+    border-bottom:1px solid rgba(148,178,199,.30)!important;
+    box-shadow:0 8px 24px rgba(37,75,105,.09),inset 0 1px 0 rgba(255,255,255,.82)!important;
+    -webkit-backdrop-filter:blur(22px) saturate(165%)!important;
+    backdrop-filter:blur(22px) saturate(165%)!important;
+  }
+  nav .br,nav .br>span{color:#17364c!important}
+  .nl button:not(.lo){color:#526b7e!important}
+  .nl button:not(.lo):hover{
+    color:#17364c!important;background:rgba(220,235,245,.58)!important;
+    border-color:rgba(148,178,199,.28)!important;
+  }
+  .nl button:not(.lo).on{
+    color:#075e59!important;background:rgba(94,234,212,.25)!important;
+    border-color:rgba(13,148,136,.32)!important;
+    box-shadow:0 4px 14px rgba(13,90,85,.10),inset 0 1px 0 rgba(255,255,255,.78)!important;
+    -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+  }
+  .nl button.lo{color:#a34b4b!important}
+  .nl button.lo:hover{background:rgba(255,235,235,.68)!important;color:#8f3030!important}
+}
+</style>
+
+</body>
+<style id="falah-desktop-navbar-soft-glass-readable-active">
+/* Final desktop-only override: softer tinted glass and a clearly readable active page. */
+@media (min-width:900px){
+  nav{
+    background:linear-gradient(112deg,rgba(213,231,244,.78) 0%,rgba(226,239,248,.72) 54%,rgba(207,229,239,.76) 100%)!important;
+    border-bottom:1px solid rgba(113,151,178,.32)!important;
+    box-shadow:0 7px 22px rgba(37,75,105,.10),inset 0 1px 0 rgba(255,255,255,.88)!important;
+    -webkit-backdrop-filter:blur(22px) saturate(155%)!important;
+    backdrop-filter:blur(22px) saturate(155%)!important;
+  }
+  nav .br,nav .br>span{color:#17364c!important}
+  .nl button:not(.lo){color:#38566d!important}
+  .nl button:not(.lo):hover{
+    color:#17364c!important;background:rgba(255,255,255,.62)!important;
+    border-color:rgba(116,157,185,.34)!important;
+  }
+  .nl button:not(.lo).on{
+    color:#064e49!important;background:rgba(153,235,218,.76)!important;
+    border-color:rgba(13,148,136,.48)!important;
+    box-shadow:0 3px 12px rgba(13,90,85,.13),inset 0 1px 0 rgba(255,255,255,.88)!important;
+    -webkit-backdrop-filter:blur(14px) saturate(150%)!important;
+    backdrop-filter:blur(14px) saturate(150%)!important;
+    font-weight:750!important;
+  }
+  .nl button:not(.lo).on svg{color:#064e49!important}
+  .nl button.lo{color:#9b4545!important}
+  .nl button.lo:hover{background:rgba(255,238,238,.76)!important;color:#853333!important}
+}
+</style>
+
+
+<style id="falah-desktop-navbar-yellow-hover-underline">
+/* Desktop-only: replace the hover glass fill with the original-style gold underline. */
+@media (min-width:900px){
+  .nl button:not(.lo)::after{
+    content:""!important;display:block!important;position:absolute!important;
+    left:50%!important;bottom:4px!important;width:0!important;height:3px!important;
+    border:0!important;border-radius:999px!important;background:#d9a82b!important;
+    box-shadow:0 0 7px rgba(217,168,43,.32)!important;
+    transform:translateX(-50%)!important;opacity:1!important;
+    transition:width .22s ease!important;pointer-events:none!important;
+  }
+  .nl button:not(.lo):hover{
+    color:#fff!important;background:transparent!important;
+    border-color:transparent!important;box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    transform:translateY(-1px)!important;
+  }
+  .nl button:not(.lo):hover::after{width:24px!important}
+  .nl button:not(.lo).on::after{width:0!important}
+}
+</style>
+
+</html>
 
 <style id="falah-mobile-drawer-heading-close-alignment-v2">
 /* Hide the section label, retain its breathing room, and align the close control in the brand row. */
@@ -894,5 +988,114 @@ if($('nav'))window.render();
     margin-left:auto!important;align-self:center!important;flex:0 0 30px!important;
     display:grid!important;place-items:center!important}
   .drl{padding-top:21px!important}
+}
+</style>
+
+
+<style id="falah-desktop-navbar-active-and-page-transition">
+/* Desktop-only: clearer active navigation and a gentle page-entry animation.
+   Mobile navigation and drawer styles remain untouched. */
+@media (min-width:900px){
+  .nl{align-items:center!important;gap:6px!important}
+  .nl button{
+    position:relative!important;isolation:isolate!important;overflow:hidden!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    gap:8px!important;padding:10px 15px 12px!important;min-height:42px!important;
+    border:1px solid transparent!important;border-radius:11px!important;
+    background:transparent!important;color:#617386!important;
+    font-weight:550!important;
+    transition:color .22s ease,background .22s ease,border-color .22s ease,transform .22s ease!important;
+  }
+  .nl button svg{color:currentColor!important;transition:transform .22s ease!important}
+  .nl button:not(.lo):hover{
+    color:#17364c!important;background:#edf4fa!important;
+    border-color:#e2ebf3!important;transform:translateY(-1px)!important;
+  }
+  .nl button:not(.lo):hover svg{transform:translateY(-1px)!important}
+  .nl button:not(.lo).on{
+    color:#075e59!important;
+    background:rgba(20,184,166,.17)!important;
+    border-color:rgba(13,148,136,.34)!important;
+    box-shadow:0 3px 12px rgba(13,148,136,.13),inset 0 1px 0 rgba(255,255,255,.72)!important;
+    -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+    font-weight:700!important;
+  }
+  .nl button:not(.lo)::after{display:none!important;content:none!important}
+  .nl button.lo{margin-left:5px!important;color:#a34b4b!important}
+  .nl button.lo:hover{background:#fff1f1!important;color:#8f3030!important}
+
+  @keyframes falahDesktopPageEnter{
+    from{opacity:0;transform:translateY(9px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  #app>main{animation:falahDesktopPageEnter .32s cubic-bezier(.2,.7,.2,1) both}
+}
+@media (prefers-reduced-motion:reduce){
+  @media (min-width:900px){#app>main{animation:none!important}.nl button,.nl button::after{transition:none!important}}
+}
+</style>
+
+
+<style id="falah-desktop-navbar-dark-glass-color">
+/* Desktop-only: give the navbar a distinct deep-navy glass surface.
+   Preserve the teal active-page highlight and all mobile styling. */
+@media (min-width:900px){
+  nav{
+    background:linear-gradient(112deg,rgba(10,31,58,.94) 0%,rgba(19,48,77,.91) 54%,rgba(18,61,78,.90) 100%)!important;
+    border-bottom:1px solid rgba(174,211,232,.28)!important;
+    box-shadow:0 8px 24px rgba(8,29,52,.16),inset 0 1px 0 rgba(255,255,255,.13)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+    backdrop-filter:blur(18px) saturate(155%)!important;
+  }
+  nav .br,nav .br>span{color:#f4f8ff!important}
+  .nl button:not(.lo){color:#d2e0ed!important}
+  .nl button:not(.lo):hover{
+    color:#fff!important;
+    background:rgba(255,255,255,.12)!important;
+    border-color:rgba(220,239,250,.18)!important;
+  }
+  .nl button:not(.lo).on{
+    color:#075e59!important;
+    background:rgba(94,234,212,.23)!important;
+    border-color:rgba(94,234,212,.42)!important;
+    box-shadow:0 4px 14px rgba(4,20,35,.18),inset 0 1px 0 rgba(255,255,255,.48)!important;
+  }
+  .nl button.lo{color:#ffc6c6!important}
+  .nl button.lo:hover{background:rgba(255,225,225,.13)!important;color:#ffe3e3!important}
+}
+</style>
+
+<style id="falah-desktop-navbar-dark-glass-hover-active-final">
+/* Keep the dark glass navbar; active navigation uses the same highlight as hover. */
+@media (min-width:900px){
+  nav{
+    background:linear-gradient(112deg,rgba(10,31,58,.94) 0%,rgba(19,48,77,.91) 54%,rgba(18,61,78,.90) 100%)!important;
+    border-bottom:1px solid rgba(174,211,232,.28)!important;
+    box-shadow:0 8px 24px rgba(8,29,52,.16),inset 0 1px 0 rgba(255,255,255,.13)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+    backdrop-filter:blur(18px) saturate(155%)!important;
+  }
+  nav .br,nav .br>span{color:#f4f8ff!important}
+  .nl button:not(.lo){color:#d2e0ed!important}
+  .nl button:not(.lo):hover,
+  .nl button:not(.lo).on{
+    color:#fff!important;
+    background:rgba(255,255,255,.12)!important;
+    border-color:rgba(220,239,250,.18)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10)!important;
+    -webkit-backdrop-filter:blur(14px)!important;
+    backdrop-filter:blur(14px)!important;
+    font-weight:700!important;
+    transform:translateY(-1px)!important;
+  }
+  .nl button:not(.lo).on svg{color:#fff!important}
+  .nl button.lo{color:#ffc6c6!important}
+  .nl button.lo:hover{background:rgba(255,225,225,.13)!important;color:#ffe3e3!important}
+}
+</style>
+
+<style id="falah-mobile-logo-dark-override">
+@media (max-width: 899px){
+  nav .br svg path:nth-of-type(2){fill:#0b2545!important}
 }
 </style>
