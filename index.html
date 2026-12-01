@@ -213,6 +213,12 @@ nav .br{color:#17364c!important}nav .br>span{color:#17364c!important}nav button.
 }
 </style>
 
+
+<style id="home-date-time-typography-fix">
+/* Slightly larger, cleaner Bengali typography for the home date and clock only */
+.h2m span{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif!important;font-size:15px!important}
+@media(max-width:480px){.h2m span{font-size:14px!important}}
+</style>
 </head><body>
 <div id="app"></div><dialog id="dlg"></dialog><dialog id="dlg2"></dialog><datalist id="bl"></datalist>
 <datalist id="subs"><option>গণিত<option>ইংরেজি প্রথম পত্র<option>ইংরেজি দ্বিতীয় পত্র<option>পদার্থবিজ্ঞান<option>রসায়ন<option>উচ্চতর গণিত<option>তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</datalist>
@@ -797,6 +803,72 @@ if($('nav'))window.render();
 @media (min-width:761px){
   nav .mb{display:none!important}
   .ov,.dr{display:none!important}
+}
+</style>
+
+<style id="falah-mobile-horizontal-overflow-fix">
+/* Prevent the mobile home screen and its layout from widening the page. */
+@media (max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:clip!important}
+  main{width:100%;max-width:100%;min-width:0}
+  main>*{max-width:100%;min-width:0}
+  .hero,.hh,.grid,.stats,.ph,.next,.card,.it{max-width:100%;min-width:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row,.bar,.ph{min-width:0}
+  .row>*{min-width:0}
+  img,video,canvas,svg{max-width:100%}
+}
+</style>
+
+<style id="falah-mobile-dashboard-card-width-fix">
+/* Keep the dashboard summary cards aligned to the same mobile content width. */
+@media (max-width:760px){
+  main, main > *, .hh, .qa.qa-modern, .hgrid, .hgrid > div, .hgrid .card{
+    box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important;
+  }
+  .hgrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .hgrid > div{display:flex!important;flex-direction:column!important;gap:12px!important}
+  .hgrid .card{overflow:hidden!important}
+  .hgrid .hx{box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important;gap:8px!important}
+  .hgrid .hxm{flex:1 1 0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}
+  .hgrid .hx>.pill{flex:0 1 auto!important;min-width:0!important;max-width:72px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+  .hgrid .hx>button.ic{flex:0 0 32px!important;width:32px!important;min-width:32px!important}
+}
+</style>
+
+<style id="falah-dashboard-outer-background-darken">
+/* Darken only the large summary panel behind the four statistic cards.
+   Keep each individual statistic card exactly as before. */
+.hh{
+  background:linear-gradient(125deg,#b9d8f5 0%,#a8cbed 48%,#96bfe7 100%)!important;
+  box-shadow:0 14px 34px rgba(35,91,153,.18),inset 0 1px 0 rgba(255,255,255,.72)!important;
+}
+</style>
+
+<style id="falah-home-date-time-black-font">
+/* Only the date and clock text in the header of the .hh summary panel. */
+.hh .hht-split .hhd,
+.hh .hht-split .hhd span,
+.hh .hht-split .hhd b{
+  color:#000000!important;
+  font-family:'Noto Sans Bengali',sans-serif!important;
+  font-size:15px!important;
+  font-weight:600!important;
+}
+.hh .hht-split .hhd svg{color:#000000!important}
+@media(max-width:390px){
+  .hh .hht-split .hhd,
+  .hh .hht-split .hhd span,
+  .hh .hht-split .hhd b{font-size:13px!important}
+}
+</style>
+
+<style id="falah-dashboard-card-shonar-bangla">
+/* Use Shonar Bangla for text inside dashboard cards only. */
+.hh .stl, .hh .stl *,
+.qa.qa-modern button, .qa.qa-modern button *,
+.hgrid .card, .hgrid .card * {
+  font-family: 'Shonar Bangla', 'Noto Sans Bengali', sans-serif !important;
 }
 </style>
 </body></html>
