@@ -219,9 +219,24 @@ nav .br{color:#17364c!important}nav .br>span{color:#17364c!important}nav button.
 .h2m span{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif!important;font-size:15px!important}
 @media(max-width:480px){.h2m span{font-size:14px!important}}
 </style>
+
+
+
+
+
+
+
+
+
+<style id="falah-site-compact-desktop-width">
+@media(min-width:900px){#app>main{max-width:1200px!important;padding-left:18px!important;padding-right:18px!important}}
+</style>
 </head><body>
 <div id="app"></div><dialog id="dlg"></dialog><dialog id="dlg2"></dialog><datalist id="bl"></datalist>
 <datalist id="subs"><option>গণিত<option>ইংরেজি প্রথম পত্র<option>ইংরেজি দ্বিতীয় পত্র<option>পদার্থবিজ্ঞান<option>রসায়ন<option>উচ্চতর গণিত<option>তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</datalist>
+<script>
+window.fxBT=function(e,rd){var raw=String((e.batches||[])[0]||'').trim(),bd={'০':0,'১':1,'২':2,'৩':3,'৪':4,'৫':5,'৬':6,'৭':7,'৮':8,'৯':9},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})},s=raw.replace(/[০-৯]/g,function(c){return bd[c]}),yr=s.match(/\d{4}|\d{2}/),yy=yr?yr[0].slice(-2):'',sup=/supp?l|সাপ্লি/i.test(s),m=s.match(/^(SSC|HSC)\s*(\d{2,4})$/i),k,y,cls='hxd bt'+(rd?' rd':'');if(!raw)return '<div class="'+cls+'"></div>';if(sup){k='Suplmnt';y=yy;cls+=' sp'}else if(m){k=m[1].toUpperCase();y=m[2].slice(-2)}else return '<div class="'+cls+'"><span>'+esc(raw)+'</span></div>';return '<div class="'+cls+'"><span>'+k+'</span>'+(y?'<span>'+y+'</span>':'')+'</div>'};
+</script>
 <script>
 // Firebase config. Empty apiKey = demo mode (data stays in this browser).
 const firebaseConfig={apiKey:"AIzaSyAFxvHPD99PrzKd6ZGQoebwqgSV-H_23Tc",authDomain:"falah-results.firebaseapp.com",projectId:"falah-results",storageBucket:"falah-results.firebasestorage.app",messagingSenderId:"758302687563",appId:"1:758302687563:web:67c1164272bbb14777a8ce"};
@@ -336,10 +351,30 @@ row=(e,d)=>`<div class=it onclick="go('exam','${e.id}')"><div><b>${h(en(e))}</b>
 return `<div class=h2><div class=h2c><div class=h2rp>রেজাল্ট পোর্টাল</div></div><div class=h2m><span>${ic('cal',16)} ${bdate(T)}</span><span><b id=ck></b></span></div><div class=h2s><div>${ic('check',20)}<b>${tk.filter(e=>e.date.startsWith(mo)).length}</b><span>This month</span></div><div>${ic('doc',20)}<b>${tk.length}</b><span>Exams taken</span></div><div>${ic('cal',20)}<b>${upc().length}</b><span>Upcoming</span></div><div>${ic('users',20)}<b>${S.students.length}</b><span>Examinees</span></div></div></div>
 <h3>Today's exam</h3>${td.map(e=>row(e,'আজ')).join('')||'<p class=mt>আজ কোনো পরীক্ষা নেই।</p>'}
 <h3>Upcoming exams</h3>${upc().length?upc().map(e=>row(e,dayTxt(left(e.date)))).join(''):'<p class=mt>সামনে কোনো পরীক্ষা নেই।</p>'}`}
-const exRow=e=>`<div class=it onclick="go('exam','${e.id}')"><div><b>${h(en(e))}</b><div class=mt>${esub(e)}${e.batches.map(h).join(', ')} · ${fd(e.date)}</div></div><span style="display:flex;gap:6px;align-items:center">${e.date===today()?'<span class="pill good">আজ</span>':''}<span class=pill>${e.rows.length} students</span></span></div>`;
+const exRow=e=>`<div class=it onclick="go('exam','${e.id}')">${e.rows.length?fxBT(e):''}<div style="flex:1;min-width:0"><b>${h(en(e))}</b><div class=mt>${esub(e)}${e.batches.map(h).join(', ')} · ${fd(e.date)}</div></div><span style="display:flex;gap:6px;align-items:center">${e.date===today()?'<span class="pill good">আজ</span>':''}<span class=pill>${e.rows.length} students</span></span></div>`;
 const upRow=e=>{const n=left(e.date);return `<div class=it onclick="go('exam','${e.id}')"><div><b>${h(en(e))}</b><div class=mt>${esub(e)}${e.batches.map(h).join(', ')} · ${fd(e.date)}${e.time?' · '+btime(e.time)+' টা':''}</div></div><div class=bar style="margin:0;flex-wrap:nowrap">${n>=0?`<span class="pill${n===0?' good':''}">${dayTxt(n)}</span>`:''}<button class=ic onclick="event.stopPropagation();go('notice','${e.id}')">${ic('bell',16)}</button></div></div>`};
-function pExams(){const on=fxOn(),R=rec2().filter(fx),U=upc().filter(fx);
-return ph('cal','Exams',U.length+' upcoming · '+R.length+' recent',`<button class=pr onclick="examDlg()">${ic('plus',16)} New exam</button>`)+fxBar()+`<h3>${ic('clock')} Recent</h3>`+(R.slice(0,on?999:4).map(exRow).join('')||'<p class=mt>এখনো কোনো পরীক্ষার ফল নেই।</p>')+(!on&&R.length>4?`<button onclick="tab('archive')">See more (${R.length-4}) →</button>`:'')+`<h3>${ic('cal')} Upcoming</h3>`+(U.map(upRow).join('')||'<p class=mt>কোনো আসন্ন পরীক্ষা নেই।</p>')}
+function pExamsDesktop(){
+ const T=today(),A=S.exams,
+ td=A.filter(e=>e.date===T).sort((a,b)=>(a.time||'').localeCompare(b.time||'')),
+ pend=A.filter(e=>!e.rows.length&&e.date<T).sort(byD),
+ up=upc().filter(e=>e.date>T).slice(0,5),
+ rec=taken().slice(0,4),
+ enDay=n=>n<0?'':n===0?'Today':n===1?'Tomorrow':`${n} days left`,
+ dtile=d=>{const x=new Date(d+'T00:00');return `<div class=hxd><b>${bn(x.getDate())}</b><span>${MN[x.getMonth()]}</span></div>`},
+ btile=(e,rd)=>fxBT(e,rd),
+ item=(e,tag,cls)=>`<div class=hx onclick="go('exam','${e.id}')">${e.rows.length?btile(e):dtile(e.date)}<div class=hxm><b>${h(en(e))}</b><small>${e.name?h(e.subject)+' · ':''}${e.batches.map(h).join(', ')}</small></div>${tag?`<span class="pill ${cls||''}">${tag}</span>`:''}<button class=ic onclick="event.stopPropagation();go('notice','${e.id}')">${ic('bell',16)}</button></div>`,
+ res=e=>{const c=calc(e),f=c.pres.filter(r=>r.g==='F').length,pr=c.n?Math.round((c.n-f)/c.n*100):0,t=c.pres[0];
+  return `<div class=hx onclick="go('exam','${e.id}')">${btile(e,1)}<div class=hxm><b>${h(en(e))}</b><small>${e.name?h(e.subject)+' · ':''}${e.batches.map(h).join(', ')}</small></div></div>`},
+ box=(title,n,body,empty)=>`<div class=card><div class=sh><b>${title}</b><span>${n}</span></div>${body||`<p class=mt style="margin:6px 4px">${empty}</p>`}</div>`,
+ input=[...td.map(e=>item(e,'আজ','good')),...pend.map(e=>item(e,'Pending','warn'))];
+ return ph('cal','Exams',input.length+' input needed · '+up.length+' upcoming · '+rec.length+' recent',`<button class=pr onclick="examDlg()">${ic('plus',16)} New exam</button>`)+
+ `<div class=hgrid><div>${box('Input Result',input.length,input.join(''),'No exams need result entry.')}${box('Upcoming Exams',up.length,up.map(e=>item(e,enDay(left(e.date)))).join(''),'No upcoming exams.')}</div>
+ <div>${box('Recent Results',rec.length,rec.map(res).join(''),'No results yet.')}</div></div>`;
+}
+function pExams(){
+ if(window.matchMedia&&window.matchMedia('(min-width: 900px)').matches)return pExamsDesktop();
+ const on=fxOn(),R=rec2().filter(fx),U=upc().filter(fx);
+ return ph('cal','Exams',U.length+' upcoming · '+R.length+' recent',`<button class=pr onclick="examDlg()">${ic('plus',16)} New exam</button>`)+fxBar()+`<h3>${ic('clock')} Recent</h3>`+(R.slice(0,on?999:4).map(exRow).join('')||'<p class=mt>এখনো কোনো পরীক্ষার ফল নেই।</p>')+(!on&&R.length>4?`<button onclick="tab('archive')">See more (${R.length-4}) →</button>`:'')+`<h3>${ic('cal')} Upcoming</h3>`+(U.map(upRow).join('')||'<p class=mt>কোনো আসন্ন পরীক্ষা নেই।</p>')}
 function pArchive(){return ph('archive','Archive','Exams with results')+fxBar()+`<select onchange="F.ab=this.value;arch()"><option value="">All batches</option>${S.batches.map(b=>`<option ${F.ab===b?'selected':''}>${h(b)}</option>`).join('')}</select><p class=mt id=ac></p><div id=al></div>`}
 function arch(){const L=taken().filter(e=>(!F.ab||e.batches.includes(F.ab))&&fx(e));$('#ac').textContent=L.length+' exams';$('#al').innerHTML=L.map(exRow).join('')||'<p class=mt>কিছু নেই।</p>'}
 function examDlg(e){const v=e?{...e}:{cq:50,mcq:0,time:'16:00',date:today(),batches:[]};
@@ -614,9 +649,9 @@ window.pHome=function(){
  pend=A.filter(e=>!e.rows.length&&e.date<T).sort(byD),
  rec=tk.slice(0,4),ns=S.students.filter(s=>!s.done).length,
  dtile=d=>{const x=new Date(d+'T00:00');return `<div class=hxd><b>${bn(x.getDate())}</b><span>${MN[x.getMonth()]}</span></div>`},
- item=(e,tag,cls)=>`<div class=hx onclick="go('exam','${e.id}')">${dtile(e.date)}<div class=hxm><b>${h(e.subject)}</b><small>${e.batches.map(h).join(', ')}${e.time?' · '+enTime(e.time):''}</small></div>${tag?`<span class="pill ${cls||''}">${tag}</span>`:''}<button class=ic onclick="event.stopPropagation();go('notice','${e.id}')">${ic('bell',16)}</button></div>`,
+ item=(e,tag,cls)=>`<div class=hx onclick="go('exam','${e.id}')">${e.rows.length?fxBT(e):dtile(e.date)}<div class=hxm><b>${h(e.subject)}</b><small>${e.batches.map(h).join(', ')}${e.time?' · '+enTime(e.time):''}</small></div>${tag?`<span class="pill ${cls||''}">${tag}</span>`:''}<button class=ic onclick="event.stopPropagation();go('notice','${e.id}')">${ic('bell',16)}</button></div>`,
  res=e=>{const c=calc(e),f=c.pres.filter(r=>r.g==='F').length,pr=c.n?Math.round((c.n-f)/c.n*100):0,t=c.pres[0];
-  return `<div class=hx onclick="go('exam','${e.id}')"><div class="hxd rd"><b>${pr}%</b><span>Pass</span></div><div class=hxm><b>${h(e.subject)}</b><small>${enDate(e.date)} · ${c.n} students${t?' · Top: '+h(t.st.name)+' ('+t.t+')':''}</small></div></div>`},
+  return `<div class=hx onclick="go('exam','${e.id}')">${fxBT(e,1)}<div class=hxm><b>${h(e.subject)}</b><small>${enDate(e.date)} · ${c.n} students${t?' · Top: '+h(t.st.name)+' ('+t.t+')':''}</small></div></div>`},
  box=(t,n,body,empty)=>`<div class=card><div class=sh><b>${t}</b>${n!=null?`<span>${n}</span>`:''}</div>${body||`<p class=mt style="margin:6px 4px">${empty}</p>`}</div>`;
  return `<div class=hh><div class="hht hht-split"><div class="hhd hhd-date">${ic('cal',15)} <span>${enDate(T)}</span></div><div class="hhd hhd-time">${ic('clock',15)} <b id=ck></b></div></div>
 <div class=st4>
@@ -625,8 +660,8 @@ window.pHome=function(){
 <div class="stl st-upcoming"><i class="st-icon">${ic('calendar-clock',21)}</i><b>${upc().length}</b><span>Upcoming Exams</span></div>
 <div class="stl st-student"><i class="st-icon">${ic('users-round',21)}</i><b>${ns}</b><span>Students</span></div></div></div>
 <div class="qa qa-modern"><button onclick="examDlg()">${ic('plus',18)}<span>New Exam</span></button><button onclick="addStu()">${ic('users',18)}<span>Add Student</span></button><button onclick="${pend.length?`go('exam','${pend[0].id}')`:`tab('exams')`}">${ic('edit',18)}<span>Enter Results</span></button><button onclick="tab('archive')">${ic('archive',18)}<span>Archive</span></button></div>
-<div class=hgrid><div>${box("Today's Exams",td.length,td.map(e=>item(e,'Today','good')).join(''),'No exams scheduled for today.')}${box('Upcoming Exams',up.length,up.map(e=>item(e,enDay(left(e.date)))).join(''),'No upcoming exams.')}</div>
-<div>${pend.length?box('Results Pending',pend.length,pend.slice(0,4).map(e=>item(e,'Pending','warn')).join('')):''}${box('Recent Results',rec.length,rec.map(res).join(''),'No results yet.')}</div></div>`};
+<div class=hgrid><div>${box("Today's Exams",td.length,td.map(e=>item(e,'Today','good')).join(''),'No exams scheduled for today.')}${pend.length?box('Results Pending',pend.length,pend.slice(0,4).map(e=>item(e,'Pending','warn')).join('')):''}${box('Upcoming Exams',up.length,up.map(e=>item(e,enDay(left(e.date)))).join(''),'No upcoming exams.')}</div>
+<div>${box('Recent Results',rec.length,rec.map(res).join(''),'No results yet.')}</div></div>`};
 window.fxHs=function(){const b=$('#hsr'),q=$('#hs').value,L=hsl(q);
  b.innerHTML=L.map((s,i)=>`<button type=button class="sgi${i?'':' on'}" onclick="go('stu','${s.id}')">${av(s.gender,30)}<span><b>${h(s.name)}</b><small>${cn(s.cls)} · ${h(s.batch)}</small></span></button>`).join('')||(q.trim()?'<div class=sgn>কাউকে পাওয়া যায়নি</div>':'');
  b.style.display=b.innerHTML?'block':'none'};
@@ -1103,4 +1138,9 @@ if($('nav'))window.render();
 @media (max-width: 899px){
   nav .br svg path:nth-of-type(2){fill:#0b2545!important}
 }
+
+.hgrid .hx>.pill.good{font-weight:600;background:#dcfce7;color:#15803d}
+
+
+.hxd.bt{font-family:'Playfair Display',Georgia,serif;gap:1px}.hxd.bt span{font-size:15px;font-weight:700;font-variant-numeric:lining-nums;letter-spacing:.02em;opacity:1;line-height:1.15;white-space:nowrap}.hxd.bt.sp span{font-size:10px;letter-spacing:0}.it>.hxd{margin-right:2px}
 </style>
