@@ -1389,4 +1389,17 @@ if($('nav'))window.render();
 #dlg.exd .exd-dd button{display:block;width:100%;justify-content:flex-start;text-align:left;border:0;border-radius:9px;background:transparent;padding:9px 12px;font-size:14.5px;font-weight:500;color:#1f3350}
 #dlg.exd .exd-dd button:hover,#dlg.exd .exd-dd button.on{background:#e3f6f2;color:#0f766e}
 #dlg.exd .exd-dd button.cur{font-weight:700;color:#0f766e}
+/* result entry row: Present = same blue as selected class, narrower marks boxes, wider name box */
+.amk-ab:not(:has(#a:checked)) .bp{background:var(--ab);color:#fff;font-weight:600;box-shadow:0 3px 8px rgba(37,99,255,.30)}
+@media(min-width:900px){
+.amk-g{gap:10px}
+.amk-name{flex:1 1 300px;min-width:260px}
+.amk-seg button{min-width:54px;padding:0 10px}
+.amk-m{flex:0 0 140px}
+.amk-i input{padding-left:58px!important;padding-right:44px!important}
+.amk-i input#m{padding-left:44px!important}
+.amk-i .amk-lb{left:12px;font-size:13px}.amk-i .amk-u{right:12px;font-size:13px}
+.amk-add{padding:0 20px}
+}
+}
 </style>
