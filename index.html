@@ -707,7 +707,8 @@ document.addEventListener('click',ev=>{
 
 window.pExam=function(){const e=ex(),c=calc(e),up=!e.rows.length&&e.date>today();
  const svc="saveImg('#card',safe(ex().subject+'-'+ex().date)",
- top=`<div class="eh ${V.ei?'open':''}"><div class=ehr><button class=ic onclick="back()">${ic('back')}</button><h2>${h(e.subject)}</h2><button class="ic tgl" aria-label="info" onclick="V.ei=!V.ei;this.closest('.eh').classList.toggle('open',V.ei)">${ic('chev',20)}</button></div><div class="ei card"><div class=chips>${chip('cal',fd(e.date))}${e.time?chip('clock',btime(e.time)+' টা'):''}${e.dur?chip('timer',h(bdur(e.dur))):''}${chip('doc','Full marks '+bn(c.full))}</div><div class=mt style="margin-top:6px">Batch: ${e.batches.map(h).join(', ')}</div></div></div>`,
+ tbd=up?'':`<div class="tbd"><button onclick="go('notice',V.id)">${ic('bell',17)} Notice</button><button class=pr onclick="pdf()">${ic('dl',17)} PDF</button><button onclick="${svc})">${ic('dl',17)} Image</button><button class=ic title="Share" onclick="${svc},1)">${ic('share',18)}</button><button class=ic onclick="examDlg(ex())">${ic('edit',18)}</button><button class="ic dg" onclick="delExam()">${ic('trash',18)}</button></div>`,
+  top=`<div class="eh ${V.ei?'open':''}"><div class=ehr><button class=ic onclick="back()">${ic('back')}</button><h2>${h(e.subject)}</h2>${tbd}<button class="ic tgl" aria-label="info" onclick="V.ei=!V.ei;this.closest('.eh').classList.toggle('open',V.ei)">${ic('chev',20)}</button></div><div class="ei card"><div class=chips>${chip('cal',fd(e.date))}${e.time?chip('clock',btime(e.time)+' টা'):''}${e.dur?chip('timer',h(bdur(e.dur))):''}${chip('doc','Full marks '+bn(c.full))}</div><div class=mt style="margin-top:6px">Batch: ${e.batches.map(h).join(', ')}</div></div></div>`,
  bar=top+(up?'':`<div class="bar tb tb1"><button class=pr onclick="pdf()">${ic('dl',15)} PDF</button><button onclick="${svc})">${ic('dl',15)} Image</button><button class=ic title="Share" onclick="${svc},1)">${ic('share',17)}</button><button onclick="go('notice',V.id)">${ic('bell',15)} Notice</button><button class=ic onclick="examDlg(ex())">${ic('edit',17)}</button><button class="ic dg" onclick="delExam()">${ic('trash',17)}</button></div>`);
  if(up)return bar+`<div class=card><b>Manage upcoming exam</b><p class=mt>${dayTxt(left(e.date))}</p><div class=bar><button class=pr onclick="resched()">${ic('cal',16)} Reschedule</button><button onclick="examDlg(ex())">${ic('edit',16)} Edit details</button><button onclick="go('notice',V.id)">${ic('bell',16)} Notice</button><button class=dg onclick="delExam()">${ic('trash',16)} Delete</button></div></div>`;
  const list=[...e.rows].reverse().map(r=>{const s=st(r.sid);return `<div class=it style="cursor:default">${av(s.gender,36)}<div style="flex:1"><b>${h(s.name)}</b> <span class=mt>${cn(r.cls||s.cls)}</span><div class=mt>${r.abs?'Absent':[e.cq?'CQ '+bn(r.cq):'',e.mcq?'MCQ '+bn(r.mcq):''].filter(Boolean).join(' · ')}</div></div><button class=ic onclick="editRow('${r.sid}')">${ic('edit',16)}</button><button class="ic dg" onclick="delRow('${r.sid}')">${ic('trash',16)}</button></div>`}).join('');
@@ -1143,4 +1144,15 @@ if($('nav'))window.render();
 
 
 .hxd.bt{font-family:'Playfair Display',Georgia,serif;gap:1px}.hxd.bt span{font-size:15px;font-weight:700;font-variant-numeric:lining-nums;letter-spacing:.02em;opacity:1;line-height:1.15;white-space:nowrap}.hxd.bt.sp span{font-size:10px;letter-spacing:0}.it>.hxd{margin-right:2px}
+
+@media(min-width:900px){
+.tb1{display:none!important}
+.ehr{gap:10px}
+.ehr{justify-content:flex-start}.ehr h2{flex:0 1 auto!important;max-width:42%}
+.ehr .tgl{margin-left:6px}
+.tbd{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none;margin-left:auto;margin-right:0}
+.tbd button{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 16px;font-size:14.5px;border-radius:13px}
+.tbd button.ic{width:42px;padding:0}
+}
+@media(max-width:899.98px){.tbd{display:none!important}}
 </style>
