@@ -233,6 +233,19 @@ nav .br{color:#17364c!important}nav .br>span{color:#17364c!important}nav button.
 @media(min-width:900px){#app>main{max-width:1100px!important;padding-left:18px!important;padding-right:18px!important}}
 </style>
 <link rel="stylesheet" href="fonts.css">
+<style id="falah-ribbon-title">
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+#card .rs span.rb{position:relative;display:inline-block;margin:0 34px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;font:inherit;letter-spacing:0}
+#card .rs span.rb:before,#card .rs span.rb:after{content:none}
+#card .rs span.rb em{position:relative;z-index:2;display:block;font-style:normal;padding:7px 30px;font:400 19px/1.3 'Special Elite','Courier New',monospace;letter-spacing:1.6px;color:#2b2f45;background:linear-gradient(180deg,#fffaf0,#f6ecd2);border:1.5px solid #5b5a6e}
+#card .rs span.rb em:before{content:"";position:absolute;left:3px;right:3px;top:3px;bottom:3px;border:1px dashed #9a8f6d;pointer-events:none}
+#card .rs span.rb .rt{position:absolute;z-index:1;top:8px;width:46px;height:30px;background:#d7e4ef;border:1.5px solid #5b5a6e}
+#card .rs span.rb .rt.l{left:-34px}
+#card .rs span.rb .rt.r{right:-34px}
+#card .rs span.rb .rt:after{content:"";position:absolute;top:0;border-top:13.5px solid transparent;border-bottom:13.5px solid transparent}
+#card .rs span.rb .rt.l:after{left:0;border-left:12px solid #16345f}
+#card .rs span.rb .rt.r:after{right:0;border-right:12px solid #16345f}
+</style>
 </head><body>
 <div id="app"></div><dialog id="dlg"></dialog><dialog id="dlg2"></dialog><datalist id="bl"></datalist>
 <datalist id="subs"><option>গণিত<option>ইংরেজি প্রথম পত্র<option>ইংরেজি দ্বিতীয় পত্র<option>পদার্থবিজ্ঞান<option>রসায়ন<option>উচ্চতর গণিত<option>তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</datalist>
@@ -244,7 +257,7 @@ window.fxBT=function(e,rd){var raw=String((e.batches||[])[0]||'').trim(),bd={'�
 <script>
 // Firebase config. Empty apiKey = demo mode (data stays in this browser).
 const firebaseConfig={apiKey:"AIzaSyAFxvHPD99PrzKd6ZGQoebwqgSV-H_23Tc",authDomain:"falah-results.firebaseapp.com",projectId:"falah-results",storageBucket:"falah-results.firebasestorage.app",messagingSenderId:"758302687563",appId:"1:758302687563:web:67c1164272bbb14777a8ce"};
-const CENTER="ফালাহ রেজাল্ট পোর্টাল",MOTTO="কল্যাণের পথে, সফলতার সাথে";
+const CENTER="ফালাহ কোচিং সেন্টার",MOTTO="কল্যাণের পথে, সফলতার সাথে";
 const SIG="data:image/png;base64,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",sigImg=()=>SIG?`<img src="${SIG}" style="height:56px">`:`<div style="height:56px"></div>`;
 const sb=firebaseConfig.apiKey?(firebase.initializeApp(firebaseConfig),{auth:firebase.auth(),db:firebase.firestore()}):null;
 document.addEventListener('input',ev=>{const t=ev.target;if(!t.matches||!t.matches('[data-num]'))return;let v=t.value.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,،।٫]/g,'.').replace(/[^\d.]/g,'');const i=v.indexOf('.');if(i>=0)v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'');if(v!==t.value)t.value=v});
@@ -391,7 +404,7 @@ function resched(){const e=ex();ask('Reschedule exam',[{k:'date',l:'নতুন
 function delExam(){sure('এই পরীক্ষা ও এর সব নম্বর মুছে যাবে।',()=>{S.exams=S.exams.filter(e=>e.id!==V.id);save();tab('exams')},'Delete')}
 function card(e,c){const m=e.mcq>0,q=e.cq>0,one=q!==m,fail=c.pres.filter(r=>r.g==='F').length,top=c.n?Math.max(...c.pres.map(r=>r.t)):'–',cls=[...new Set(c.pres.concat(c.abs).map(r=>r.cls).filter(Boolean))].sort((a,b)=>a-b).map(cn).join(', ')||'–',d=bdate(e.date).split(', '),
 cell=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
-return `<div class=hd><h1>${CENTER}</h1><div class=orn2><span>${MOTTO}</span></div><div class=rs><span>Exam Result Sheet</span></div></div><div class=bd><div class=meta>${cell('বিষয়',h(e.subject))}${cell('তারিখ',d[0])}${cell('ক্লাস',cls)}${cell('পূর্ণমান',c.full)}</div>
+return `<div class=hd><h1>${CENTER}</h1><div class=orn2><span>${MOTTO}</span></div><div class=rs><span class=rb><i class="rt l"></i><i class="rt r"></i><em>Exam Result Sheet</em></span></div></div><div class=bd><div class=meta>${cell('বিষয়',h(e.subject))}${cell('তারিখ',d[0])}${cell('ক্লাস',cls)}${cell('পূর্ণমান',c.full)}</div>
 <table><tr><th class=rk>অবস্থান</th><th>নাম</th><th>ক্লাস</th>${q?'<th>CQ</th>':''}${m?'<th>MCQ</th>':''}${one?'':'<th>মোট</th>'}<th>গ্রেড</th></tr>`
 +c.pres.map(r=>`<tr class="${r.rank<=3&&r.g!=='F'?'g'+r.rank:''}"><td class=rk>${bn(r.rank)}</td><td class=l>${h(r.st.name)}</td><td>${cn(r.cls)}</td>${q?`<td class="${r.cf?'gf':''}">${r.cq}</td>`:''}${m?`<td class="${r.mf?'gf':''}">${r.mcq}</td>`:''}${one?'':`<td><b>${r.t}</b></td>`}<td class="${r.g==='F'?'gf':''}">${r.g}</td></tr>`).join('')
 +c.abs.map(r=>`<tr class=ab><td class=rk>–</td><td class=l>${h(r.st.name)}</td><td>${cn(r.cls)}</td><td class=abt colspan="${q+m+(one?1:2)}">অনুপস্থিত</td></tr>`).join('')
@@ -1405,4 +1418,56 @@ if($('nav'))window.render();
 /* report card: bold "অবস্থান" header; CQ/MCQ and grade values in normal weight */
 #card th.rk{font-weight:700}
 #card td.gf{font-weight:400}
+<style id="falah-clean-title">
+/* দুই পাশের লাইন/ডায়মন্ড পুরোপুরি বন্ধ */
+#card .rs span.rb .rt,
+#card .rs span.rb:before,
+#card .rs span.rb:after{display:none!important;content:none!important}
+
+#card .rs{margin:10px 0 0;text-align:center}
+#card .rs span.rb{position:relative;display:inline-block;margin:0}
+
+/* ছোট পরিষ্কার ব্যাজ */
+#card .rs span.rb em{
+  position:relative;display:block;
+  padding:4px 24px 5px;
+  font:700 16px/1.3 'Hind Siliguri','Noto Sans Bengali',sans-serif;
+  letter-spacing:1.5px;text-transform:uppercase;color:#0b2545;
+  background:linear-gradient(180deg,#fffdf4,#f4e7bd);
+  border:1.5px solid #c9a227;border-radius:6px;
+  box-shadow:0 3px 8px rgba(0,0,0,.25);
+}
+
+/* ভেতরের হালকা লাইন */
+#card .rs span.rb em:before{
+  content:""!important;position:absolute;left:3px;right:3px;top:3px;bottom:3px;
+  border:1px solid #e0c866;border-radius:3px;pointer-events:none;
+}
+</style>
+<style id="falah-table-font">
+/* টেবিল হেডিং: Noto Sans Bengali, ওয়েট ৫০০ */
+#card th,
+#card th.rk{
+  font-family:'Li Alinur Prohor Unicode',sans-serif!important;
+  font-weight:500!important;
+  font-size:20px;
+}
+
+/* নিচের সব ঘর: Kalpurush, ওয়েট ৪৫০ */
+#card td,
+#card td.rk,
+#card td.l,
+#card td.gf,
+#card td b{
+  font-family:'Kalpurush',sans-serif!important;
+  font-weight:450!important;
+  font-size:21px;
+}
+
+/* মেটা বক্সের বোল্ড মান: Kalpurush */
+#card .meta b{
+  font-family:'Kalpurush',sans-serif!important;
+  font-weight:700!important;
+}
+</style>
 </style>
