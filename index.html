@@ -871,4 +871,28 @@ if($('nav'))window.render();
   font-family: 'Shonar Bangla', 'Noto Sans Bengali', sans-serif !important;
 }
 </style>
+
+
+<style id="falah-mobile-drawer-close-before-heading">
+/* Place the close button before the coaching-center heading in the same centered row. */
+@media (max-width:760px){
+  .dr-brand{padding:5px 12px 18px 12px!important;gap:10px!important}
+  .dr .drx{order:0!important;margin-left:0!important;margin-right:0!important;flex:0 0 30px!important}
+  .dr-brand-copy{order:1!important;flex:1 1 auto!important}
+}
+</style>
+
 </body></html>
+
+<style id="falah-mobile-drawer-heading-close-alignment-v2">
+/* Hide the section label, retain its breathing room, and align the close control in the brand row. */
+@media (max-width:760px){
+  .dr-label{display:none!important}
+  .dr-brand{display:flex!important;align-items:center!important}
+  .dr-brand-copy{align-self:center!important}
+  .dr .drx{position:static!important;top:auto!important;right:auto!important;transform:none!important;
+    margin-left:auto!important;align-self:center!important;flex:0 0 30px!important;
+    display:grid!important;place-items:center!important}
+  .drl{padding-top:21px!important}
+}
+</style>
