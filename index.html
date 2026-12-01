@@ -235,6 +235,8 @@ nav .br{color:#17364c!important}nav .br>span{color:#17364c!important}nav button.
 <div id="app"></div><dialog id="dlg"></dialog><dialog id="dlg2"></dialog><datalist id="bl"></datalist>
 <datalist id="subs"><option>গণিত<option>ইংরেজি প্রথম পত্র<option>ইংরেজি দ্বিতীয় পত্র<option>পদার্থবিজ্ঞান<option>রসায়ন<option>উচ্চতর গণিত<option>তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</datalist>
 <script>
+window.amkCls=function(c){var s=document.getElementById('k');if(!s)return;s.value=c;s.dispatchEvent(new Event('change',{bubbles:true}))};
+window.amkAb=function(v){var a=document.getElementById('a');if(!a||a.checked===!!v)return;a.checked=!!v;a.dispatchEvent(new Event('change',{bubbles:true}))};
 window.fxBT=function(e,rd){var raw=String((e.batches||[])[0]||'').trim(),bd={'০':0,'১':1,'২':2,'৩':3,'৪':4,'৫':5,'৬':6,'৭':7,'৮':8,'৯':9},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})},s=raw.replace(/[০-৯]/g,function(c){return bd[c]}),yr=s.match(/\d{4}|\d{2}/),yy=yr?yr[0].slice(-2):'',sup=/supp?l|সাপ্লি/i.test(s),m=s.match(/^(SSC|HSC)\s*(\d{2,4})$/i),k,y,cls='hxd bt'+(rd?' rd':'');if(!raw)return '<div class="'+cls+'"></div>';if(sup){k='Suplmnt';y=yy;cls+=' sp'}else if(m){k=m[1].toUpperCase();y=m[2].slice(-2)}else return '<div class="'+cls+'"><span>'+esc(raw)+'</span></div>';return '<div class="'+cls+'"><span>'+k+'</span>'+(y?'<span>'+y+'</span>':'')+'</div>'};
 </script>
 <script>
@@ -410,9 +412,9 @@ function nameKey(ev){if(ev.key!=='Enter')return;ev.preventDefault();setTimeout((
 function pick(){hint();const s=find($('#n').value);if(!s)return;if(ex().rows.some(r=>r.sid===s.id)&&ED!==s.id){notify('এই শিক্ষার্থী আগেই যোগ হয়েছে। এন্ট্রি তালিকা থেকে সম্পাদনা করুন।');$('#n').value='';hint();return}const f=$('#c')||$('#m');f&&f.focus()}
 function chooseStu(v){const A=byName(v),d=$('#dlg2');d.innerHTML=`<p style="margin-top:0"><b>${h(v)}</b> — এই নামে ${bn(A.length)} জন আছে। কাকে যোগ করবেন?</p>`+A.map(s=>`<button type=button class=it style="width:100%;justify-content:flex-start" data-s="${s.id}">${av(s.gender,30)} ${h(lab(s))}</button>`).join('')+`<button type=button class=pr style="width:100%;margin-top:8px" id=nw>+ একই নামে নতুন শিক্ষার্থী</button><div class=bt><button type=button id=n2>Cancel</button></div>`;
 d.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{d.close();$('#n').value=lab(st(b.dataset.s));pick()});$('#nw').onclick=()=>{d.close();newStu(v,1)};$('#n2').onclick=()=>d.close();d.showModal()}
-function newStu(name,skip){const e=ex();ask('New student',[{k:'name',l:'Name'},{k:'gender',l:'Gender',t:'sel',o:['ছেলে','মেয়ে']},{k:'cls',l:'Class',t:'sel',o:clsOpts(e),n:CN},{k:'batch',l:'Batch',ls:'bl'}],{name,cls:+($('#k')?$('#k').value:10)||10,batch:e.batches[0]||''},x=>{
+function newStu(name,skip){const e=ex();ask('New student',[{k:'name',l:'Name'},{k:'gender',l:'Gender',t:'sel',o:['ছেলে','মেয়ে']},{k:'cls',l:'Class',t:'sel',o:[9,10,11,12],n:CN},{k:'batch',l:'Batch',ls:'bl'},{k:'cb',l:'Coaching Batch (optional)'}],{name,cls:+($('#k')?$('#k').value:10)||10,batch:e.batches[0]||''},x=>{
 x.name=x.name.trim();x.batch=x.batch.trim();if(!x.name||!x.batch)return'নাম ও ব্যাচ দিন।';
-const mk=()=>{if(!S.batches.includes(x.batch))S.batches.push(x.batch);const s={id:uid(),name:x.name,gender:x.gender,cls:+x.cls,batch:x.batch};S.students.push(s);save();$('#dlg').close();$('#n').value=lab(s);hint();setTimeout(()=>{if($('#k'))$('#k').value=s.cls;const f=$('#c')||$('#m');if($('#a').checked||(f&&f.value!==''))addRow();else f&&f.focus()},0)};
+const mk=()=>{if(!S.batches.includes(x.batch))S.batches.push(x.batch);const s={id:uid(),name:x.name,gender:x.gender,cls:+x.cls,batch:x.batch,cb:(x.cb||'').trim()};S.students.push(s);save();$('#dlg').close();$('#n').value=lab(s);hint();setTimeout(()=>{if($('#k'))$('#k').value=s.cls;const f=$('#c')||$('#m');if($('#a').checked||(f&&f.value!==''))addRow();else f&&f.focus()},0)};
 if(!skip&&S.students.some(s=>s.name.toLowerCase()===x.name.toLowerCase())){sure('এই নামে আরেকজন আছে। তবুও নতুন যোগ করবেন?',mk,'Add');return false}mk()})}
 function addRow(){const e=ex(),v=$('#n').value.trim();if(!v)return notify('শিক্ষার্থীর নাম লিখুন।');const s=find(v);if(!s){if(byName(v).length)return chooseStu(v);const L=sm(v);if(L.length===1){$('#n').value=lab(L[0]);return addRow()}return newStu(v)}
 if(e.rows.some(r=>r.sid===s.id)&&ED!==s.id)return notify('এই শিক্ষার্থী আগেই যোগ হয়েছে।');
@@ -460,9 +462,9 @@ function pStudents(){const o=(v,x,l)=>`<option value="${h(x)}" ${v==x?'selected'
 return ph('users','Students','Profiles and classes',`<button class=pr onclick="addStu()">${ic('plus',16)} New</button>`)+`<div class="row frow"><select onchange="F.g=this.value;list()"><option value="">All genders</option>${o(F.g,'ছেলে')}${o(F.g,'মেয়ে')}</select><select onchange="F.c=this.value;list()"><option value="">All classes</option>${[9,10,11,12].map(c=>o(F.c,c,CN[c])).join('')}</select><select onchange="F.b=this.value;list()"><option value="">All batches</option>${S.batches.map(b=>o(F.b,b)).join('')}</select></div><div class="hhs student-search"><input id=stSearch placeholder="শিক্ষার্থী খুঁজুন…" autocomplete=off value="${h(F.q)}" oninput="F.q=this.value;list();fxStudentSearch()" onkeydown="fxStudentSearchKey(event)"><div id=stSearchResults class=sg></div></div><p class=mt id=cnt></p><div id=sl></div>`}
 function list(){const L=S.students.filter(s=>(!F.g||s.gender===F.g)&&(!F.c||s.cls==F.c)&&(!F.b||s.batch===F.b)&&F.q.toLowerCase().split(/\s+/).filter(Boolean).every(t=>(s.name+' '+cn(s.cls)+' '+s.batch+' '+s.gender).toLowerCase().includes(t))).sort((a,b)=>a.name.localeCompare(b.name));
 $('#cnt').textContent=L.length+' students';$('#sl').innerHTML=L.map(s=>`<div class=it onclick="go('stu','${s.id}')">${av(s.gender,40)}<div style="flex:1"><b>${h(s.name)}</b><div class=mt>${cn(s.cls)} · ${h(s.batch)}${s.done?' · Completed':''}</div></div></div>`).join('')||'<p class=mt>কেউ নেই।</p>'}
-const stuFields=[{k:'name',l:'Name'},{k:'gender',l:'Gender',t:'sel',o:['ছেলে','মেয়ে']},{k:'cls',l:'Class',t:'sel',o:[9,10,11,12],n:CN},{k:'batch',l:'Batch',ls:'bl'}];
-function addStu(){ask('New student',stuFields,{cls:10},x=>{x.name=x.name.trim();x.batch=x.batch.trim();if(!x.name||!x.batch)return'নাম ও ব্যাচ দিন।';if(!S.batches.includes(x.batch))S.batches.push(x.batch);S.students.push({id:uid(),name:x.name,gender:x.gender,cls:+x.cls,batch:x.batch});save();render()})}
-function editStu(id){const s=st(id);ask('Edit student',stuFields,s,x=>{x.name=x.name.trim();x.batch=x.batch.trim();if(!x.name||!x.batch)return'নাম ও ব্যাচ দিন।';if(!S.batches.includes(x.batch))S.batches.push(x.batch);Object.assign(s,{name:x.name,gender:x.gender,cls:+x.cls,batch:x.batch});save();render()})}
+const stuFields=[{k:'name',l:'Name'},{k:'gender',l:'Gender',t:'sel',o:['ছেলে','মেয়ে']},{k:'cls',l:'Class',t:'sel',o:[9,10,11,12],n:CN},{k:'batch',l:'Batch',ls:'bl'},{k:'cb',l:'Coaching Batch (optional)'}];
+function addStu(){ask('New student',stuFields,{cls:10},x=>{x.name=x.name.trim();x.batch=x.batch.trim();if(!x.name||!x.batch)return'নাম ও ব্যাচ দিন।';if(!S.batches.includes(x.batch))S.batches.push(x.batch);S.students.push({id:uid(),name:x.name,gender:x.gender,cls:+x.cls,batch:x.batch,cb:(x.cb||'').trim()});save();render()})}
+function editStu(id){const s=st(id);ask('Edit student',stuFields,s,x=>{x.name=x.name.trim();x.batch=x.batch.trim();if(!x.name||!x.batch)return'নাম ও ব্যাচ দিন।';if(!S.batches.includes(x.batch))S.batches.push(x.batch);Object.assign(s,{name:x.name,gender:x.gender,cls:+x.cls,batch:x.batch,cb:(x.cb||'').trim()});save();render()})}
 function delStu(id){sure('এই শিক্ষার্থীকে মুছবেন?',()=>{S.students=S.students.filter(s=>s.id!==id);save();back()},'Delete')}
 function promote(){if(!S.batches.length)return notify('আগে একটি ব্যাচ যোগ করুন।');ask('Promote class',[{k:'b',l:'Which batch?',t:'sel',o:S.batches}],{},x=>{const L=S.students.filter(s=>s.batch===x.b&&!s.done);if(!L.length)return'এই ব্যাচে কেউ নেই।';
 sure(bn(L.length)+' জনের ক্লাস এক ধাপ উঠবে। পুরোনো পরীক্ষায় আগের ক্লাসই থাকবে।',()=>{L.forEach(s=>{s.cls===10||s.cls===12?s.done=true:s.cls++});save();$('#dlg').close();render()},'Promote');return false})}
@@ -712,16 +714,30 @@ window.pExam=function(){const e=ex(),c=calc(e),up=!e.rows.length&&e.date>today()
  bar=top+(up?'':`<div class="bar tb tb1"><button class=pr onclick="pdf()">${ic('dl',15)} PDF</button><button onclick="${svc})">${ic('dl',15)} Image</button><button class=ic title="Share" onclick="${svc},1)">${ic('share',17)}</button><button onclick="go('notice',V.id)">${ic('bell',15)} Notice</button><button class=ic onclick="examDlg(ex())">${ic('edit',17)}</button><button class="ic dg" onclick="delExam()">${ic('trash',17)}</button></div>`);
  if(up)return bar+`<div class=card><b>Manage upcoming exam</b><p class=mt>${dayTxt(left(e.date))}</p><div class=bar><button class=pr onclick="resched()">${ic('cal',16)} Reschedule</button><button onclick="examDlg(ex())">${ic('edit',16)} Edit details</button><button onclick="go('notice',V.id)">${ic('bell',16)} Notice</button><button class=dg onclick="delExam()">${ic('trash',16)} Delete</button></div></div>`;
  const list=[...e.rows].reverse().map(r=>{const s=st(r.sid);return `<div class=it style="cursor:default">${av(s.gender,36)}<div style="flex:1"><b>${h(s.name)}</b> <span class=mt>${cn(r.cls||s.cls)}</span><div class=mt>${r.abs?'Absent':[e.cq?'CQ '+bn(r.cq):'',e.mcq?'MCQ '+bn(r.mcq):''].filter(Boolean).join(' · ')}</div></div><button class=ic onclick="editRow('${r.sid}')">${ic('edit',16)}</button><button class="ic dg" onclick="delRow('${r.sid}')">${ic('trash',16)}</button></div>`}).join('');
- return bar+`<div class=card><div class=ahd>${ic('plus',16)} Add marks <span id=hint></span></div>
-<div class="ar sgw"><input id=n placeholder="Student name" autocomplete=off oninput="hint();sug()" onfocus="sug()" onkeydown="nameKey(event)"><div id=sg class=sg></div><button class=pr id=nb style="display:none" onclick="newStu($('#n').value.trim())">${ic('plus',16)} Student</button></div>
-<div class=mrow>${e.cq?`<input id=c type=text inputmode=decimal data-num autocomplete=off placeholder="CQ / ${e.cq}">`:''}${e.mcq?`<input id=m type=text inputmode=decimal data-num autocomplete=off placeholder="MCQ / ${e.mcq}">`:''}<select id=k>${clsOpts(e).map(c=>`<option value="${c}">${CN[c]}</option>`).join('')}</select><label class=sw><input type=checkbox id=a onchange="tg()"><i></i><span>Absent</span></label><button class=pr id=ab style="margin-left:auto" onclick="addRow()">${ic('check',16)} Add</button></div></div>
+ return bar+`<div class="card amk">
+<div class=amk-g>
+<div class=amk-r1>
+<div class="amk-f amk-name sgw"><input id=n placeholder="Student name" aria-label="Student name" autocomplete=off oninput="hint();sug()" onfocus="sug()" onkeydown="nameKey(event)"><span id=hint></span><button type=button id=nb style="display:none" onclick="newStu($('#n').value.trim())">${ic('plus',14)} Student</button><div id=sg class=sg></div></div>
+<div class="amk-seg amk-cls" role=group aria-label="Class">${clsOpts(e).map(c=>`<button type=button data-c="${c}" onclick="amkCls(${c})">${CN[c]}</button>`).join('')}<select id=k class=amk-hid tabindex=-1 aria-hidden=true>${clsOpts(e).map(c=>`<option value="${c}">${CN[c]}</option>`).join('')}</select></div>
+<div class="amk-seg amk-ab" role=group aria-label="Attendance"><input type=checkbox id=a class=amk-hid tabindex=-1 aria-hidden=true onchange="tg()"><button type=button class=bp onclick="amkAb(0)">Present</button><button type=button class=bx onclick="amkAb(1)">Absent</button></div>
+</div>
+<div class=amk-r2>
+${e.cq?`<div class="amk-f amk-m"><div class=amk-i><span class=amk-lb>Written</span><input id=c type=text inputmode=decimal data-num autocomplete=off aria-label="Written" placeholder="0"><span class=amk-u>/ ${e.cq}</span></div></div>`:''}
+${e.mcq?`<div class="amk-f amk-m"><div class=amk-i><span class=amk-lb>MCQ</span><input id=m type=text inputmode=decimal data-num autocomplete=off aria-label="MCQ" placeholder="0"><span class=amk-u>/ ${e.mcq}</span></div></div>`:''}
+<button type=button class=amk-add id=ab onclick="addRow()">${ic('check',18)} Add</button>
+</div>
+</div></div>
 <div class=card><b style="display:block;margin-bottom:10px">Preview</b><div class=fw id=fwc><div class=fi><div id=card>${card(e,c)}</div></div></div></div>
 <details class=card><summary>Entries (${e.rows.length})</summary>${list||'<p class=mt>এখনো কেউ নেই।</p>'}</details>`};
 window.sug=sug;
 
 /* ---------- নতুন পরীক্ষার ডায়ালগ ---------- */
 const _ask=window.ask;
-window.ask=function(){$('#dlg').classList.remove('wide');return _ask.apply(this,arguments)};
+window.ask=function(){const d=$('#dlg');d.classList.remove('wide');const r=_ask.apply(this,arguments);
+ const g=d.querySelector('select[name=gender]');d.classList.toggle('nsd',!!g);
+ if(g)['gender','cls'].forEach(n=>{const sel=d.querySelector('select[name='+n+']');if(!sel)return;const w=document.createElement('div');w.className='nsd-seg';const sync=()=>[...w.children].forEach(b=>b.classList.toggle('on',b.dataset.v===sel.value));[...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent;b.dataset.v=o.value;b.onclick=()=>{sel.value=o.value;sync()};w.append(b)});sel.style.display='none';sel.after(w);sync()});
+ if(g){const fg=g.closest('.f'),bi=d.querySelector('[name=batch]'),fb=bi&&bi.closest('.f');if(fg&&fb){const w=document.createElement('div');w.className='nsd-row';fg.before(w);w.append(fg,fb)}}
+ return r};
 const _ed=window.examDlg;
 window.examDlg=function(e){_ed(e);
  const d=$('#dlg');d.classList.add('wide');const fs=[...d.querySelectorAll('form>.f')];
@@ -1155,4 +1171,100 @@ if($('nav'))window.render();
 .tbd button.ic{width:42px;padding:0}
 }
 @media(max-width:899.98px){.tbd{display:none!important}}
+
+/* ---- Add marks: redesigned card ---- */
+.amk{--ab:#2563ff;--al:#c3cce2;--am:#7b86a6;padding:22px!important;border:1px solid #e1e7f5!important;border-radius:22px!important;background:#fff;box-shadow:0 10px 30px rgba(37,99,255,.06)}
+.amk-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.amk-t{display:flex;align-items:center;gap:11px}
+.amk-t i{width:38px;height:38px;border-radius:12px;background:#e8eeff;color:var(--ab);display:grid;place-items:center;flex:none}
+.amk-t b{font-size:17px;font-weight:700;color:#1b2540}
+.amk #hint{margin:0!important;display:inline-flex;align-items:center;gap:6px;background:#bff0cf;color:#15803d!important;font-weight:600!important;font-size:13.5px!important;padding:5px 12px;border-radius:10px}
+.amk #hint:empty{display:none}
+.amk-g{display:flex;flex-direction:column;gap:18px}.amk-r1,.amk-r2{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
+.amk-f{position:relative;min-width:0;display:flex;flex-direction:column;gap:8px}
+.amk-name{flex:1 1 260px}.amk-k{flex:0 1 150px}.amk-a{flex:none}.amk-m{flex:1 1 160px;max-width:260px}
+.amk-f>label:not(.amk-sw){font-size:13.5px;font-weight:500;color:var(--am);line-height:1}
+.amk .amk-f input:not([type=checkbox]),.amk select{width:100%;height:50px;padding:0 16px;border:1.5px solid var(--al);border-radius:13px;background:#fff;font-size:16px;color:#1f2a44;box-shadow:0 1px 2px rgba(31,42,68,.05);transition:border-color .15s,box-shadow .15s}
+.amk .amk-f input:not([type=checkbox])::placeholder{color:#a9b2cb}
+.amk .amk-f input:not([type=checkbox]):focus,.amk select:focus{outline:none;border-color:var(--ab);box-shadow:0 0 0 4px rgba(37,99,255,.16)}
+.amk .amk-f input:disabled{background:#f3f5fb;color:#a9b2cb;cursor:not-allowed}
+.amk-i{position:relative}
+.amk-i input{text-align:right;padding-left:92px!important;padding-right:50px!important}
+.amk-i span{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;font-size:15px}.amk-i .amk-u{right:16px;color:#a2acc6}.amk-i .amk-lb{left:16px;color:var(--am);font-weight:500}
+.amk-s{position:relative}
+.amk select{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer}
+.amk-s:after{content:'';position:absolute;right:16px;top:50%;margin-top:-3px;border:5px solid transparent;border-top:6px solid var(--am);border-bottom:0;pointer-events:none}
+.amk-sw{position:relative;display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 4px;cursor:pointer;user-select:none;color:#3a4766;font-size:15.5px;font-weight:500}
+.amk-sw input{position:absolute;opacity:0;width:0;height:0;padding:0;border:0}
+.amk-sw i{width:48px;height:28px;box-sizing:border-box;border-radius:999px;background:#eef1f9;border:1.5px solid var(--al);position:relative;flex:none;transition:background .2s,border-color .2s}
+.amk-sw i:after{content:'';position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:var(--am);transition:transform .2s,background .2s}
+.amk-sw input:checked+i{background:var(--ab);border-color:var(--ab)}
+.amk-sw input:checked+i:after{background:#fff;transform:translateX(20px)}
+.amk-sw:has(input:focus-visible) i{box-shadow:0 0 0 4px rgba(37,99,255,.18)}
+.amk-add{flex:none;margin-left:auto;height:50px;padding:0 34px;border:0;border-radius:13px;background:#16a34a;color:#fff;font-size:16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px rgba(22,163,74,.30);transition:background .15s,transform .05s}
+.amk-add:hover{background:#15803d}.amk-add:active{transform:translateY(1px)}
+.amk-name #nb{position:absolute;right:8px;bottom:8px;height:34px;padding:0 12px;border:0;border-radius:9px;background:#e9f8ee;color:#16a34a;font-size:13.5px;font-weight:600;gap:5px}
+.amk-name:has(#nb:not([style*="none"])) input{padding-right:112px}
+.amk .sg{border:1.5px solid var(--al);border-radius:14px;box-shadow:0 14px 34px rgba(31,42,68,.14);margin-top:6px;padding:6px}
+.amk .sg .sgi{border-radius:10px;padding:10px 14px;color:#4a5679}
+.amk .sg .sgi.on,.amk .sg .sgi:hover{background:#e8eeff;color:var(--ab)}
+.amk .sg .sgi b{font-size:15.5px;font-weight:600;color:inherit;display:block}
+.amk .sg .sgi small{color:#8b95b0;font-size:12.5px}
+.amk .sg .sgi em{background:#ffe8cc;color:#d97706;font-weight:600}
+.amk .sg .sgn{border:0;border-radius:0;padding:12px 14px;text-align:left;color:#8b95b0;background:transparent}
+@media(max-width:640px){
+.amk{padding:18px 16px!important}
+.amk-g{gap:16px}
+.amk-r1{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.amk-t,.amk-name{grid-column:1/-1}
+.amk-r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.amk-m{max-width:none}
+.amk-add{grid-column:1/-1;width:100%;margin-left:0}
+}
+
+.amk-r1{align-items:center}
+.amk-t{flex:none;margin-right:6px}
+.amk-name #hint{position:absolute;right:10px;top:50%;transform:translateY(-50%);margin:0!important}
+.amk-name:has(#hint:not(:empty)) input{padding-right:140px}
+.amk-name #nb{bottom:auto;top:50%;transform:translateY(-50%)}
+
+.amk-seg{position:relative;flex:none;display:flex;gap:4px;padding:4px;height:50px;box-sizing:border-box;background:#fff;border:1.5px solid var(--al);border-radius:14px;box-shadow:0 1px 2px rgba(31,42,68,.05)}
+.amk-seg button{flex:1;min-width:76px;height:auto;padding:0 16px;border:0;border-radius:10px;background:transparent;color:#4a5679;font-size:15.5px;font-weight:500;box-shadow:none;transition:background .15s,color .15s}
+.amk-seg button:hover{background:#f1f4fb}
+.amk .amk-hid{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+.amk-cls:has(#k option[value="9"]:checked) button[data-c="9"],.amk-cls:has(#k option[value="10"]:checked) button[data-c="10"],.amk-cls:has(#k option[value="11"]:checked) button[data-c="11"],.amk-cls:has(#k option[value="12"]:checked) button[data-c="12"]{background:var(--ab);color:#fff;font-weight:600;box-shadow:0 3px 8px rgba(37,99,255,.30)}
+.amk-ab:not(:has(#a:checked)) .bp{background:#16a34a;color:#fff;font-weight:600;box-shadow:0 3px 8px rgba(22,163,74,.30)}
+.amk-ab:has(#a:checked) .bx{background:#dc2626;color:#fff;font-weight:600;box-shadow:0 3px 8px rgba(220,38,38,.30)}
+.amk-ab:has(#a:focus-visible),.amk-cls:has(button:focus-visible){box-shadow:0 0 0 4px rgba(37,99,255,.16)}
+@media(max-width:640px){.amk-seg button{min-width:0;padding:0 8px}}
+
+@media(min-width:900px){
+.amk-g{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}
+.amk-r1,.amk-r2{display:contents}
+.amk-name{flex:1 1 180px;min-width:150px}
+.amk-m{flex:0 0 176px;max-width:none}
+.amk-seg button{min-width:64px;padding:0 14px}
+.amk-add{margin-left:0;padding:0 28px}
+}
+@media(min-width:1060px){.amk-g{flex-wrap:nowrap}}
+
+/* ---- New / Edit student dialog: glass look ---- */
+#dlg.nsd::backdrop{background:rgba(12,28,48,.30);backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px)}
+#dlg.nsd{background:rgba(255,255,255,.58);backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5);border:1px solid rgba(255,255,255,.75);border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(10,30,50,.28),inset 0 1px 0 rgba(255,255,255,.9)}
+#dlg.nsd h3{font-size:21px;font-weight:700;color:#0f2238;margin:0 0 6px}
+#dlg.nsd .f{margin-top:14px}
+#dlg.nsd .f>span{display:block;margin-bottom:7px;font-size:13.5px;font-weight:500;color:#5a6b85}
+#dlg.nsd input:not([type=checkbox]){width:100%;height:48px;padding:0 15px;border:1.5px solid rgba(120,142,172,.32);border-radius:13px;background:rgba(255,255,255,.62);font-size:16px;color:#14263d;box-shadow:inset 0 1px 2px rgba(15,34,58,.05);transition:border-color .15s,box-shadow .15s,background .15s}
+#dlg.nsd input:not([type=checkbox]):focus{outline:none;background:rgba(255,255,255,.9);border-color:#0f9d8a;box-shadow:0 0 0 4px rgba(15,157,138,.18)}
+.nsd-seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.5);border:1.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 2px rgba(15,34,58,.07)}
+.nsd-seg button{flex:1;min-width:0;height:42px;padding:0 6px;border:0;border-radius:10px;background:transparent;color:#3d4f6b;font-size:15.5px;font-weight:500;box-shadow:none;transition:background .15s,color .15s}
+.nsd-seg button:hover{background:rgba(255,255,255,.7)}
+.nsd-seg button.on{background:#0f766e;color:#fff;font-weight:600;box-shadow:0 4px 10px rgba(15,118,110,.32)}
+#dlg.nsd .bt{margin-top:22px;gap:10px}
+#dlg.nsd .bt button{height:46px;padding:0 24px;border-radius:13px;font-size:15.5px;background:rgba(255,255,255,.7);border:1.5px solid rgba(255,255,255,.9);color:#1f3350}
+#dlg.nsd .bt button.pr{background:#0f766e;border-color:#0f766e;color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(15,118,110,.3)}
+
+#dlg.nsd .nsd-row{display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:14px;align-items:end}
+#dlg.nsd .nsd-row>.f{margin-top:0;min-width:0}
+#dlg.nsd .nsd-row .nsd-seg button{min-width:62px}
 </style>
