@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>ফালাহ রেজাল্ট পোর্টাল</title>
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2545"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>ফালাহ রেজাল্ট পোর্টাল</title>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Tiro+Bangla&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -333,12 +333,17 @@ const sb=firebaseConfig.apiKey?(firebase.initializeApp(firebaseConfig),{auth:fir
 document.addEventListener('input',ev=>{const t=ev.target;if(!t.matches||!t.matches('[data-num]'))return;let v=t.value.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,،।٫]/g,'.').replace(/[^\d.]/g,'');const i=v.indexOf('.');if(i>=0)v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'');if(v!==t.value)t.value=v});
 const $=q=>document.querySelector(q),uid=()=>Math.random().toString(36).slice(2,9);
 const h=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const dl=(u,n)=>{const a=document.createElement('a');a.href=u;a.download=n;a.click()};
+const dl=(u,n)=>{const a=document.createElement('a');a.href=u;a.download=n;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();if(String(u).startsWith('blob:'))URL.revokeObjectURL(u)},5000)};
 const BD='০১২৩৪৫৬৭৮৯',bn=x=>String(x??'').replace(/\d/g,d=>BD[d]),fd=d=>d?bn(d.split('-').reverse().join('/')):'';
 const bdur=x=>{x=String(x||'').trim();if(/^\d+(\.\d+)?$/.test(x))x+=+x<=8?' ঘণ্টা':' মিনিট';return bn(x.replace(/hours?|hrs?|hr\b|h\b/gi,'ঘণ্টা').replace(/minutes?|mins?|min\b/gi,'মিনিট'))};
 const CLS_BY={'গণিত':[9,10],'পদার্থবিজ্ঞান':[9,10],'রসায়ন':[9,10],'উচ্চতর গণিত':[9,10],'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)':[11,12]};
 function clsOpts(e){const a=CLS_BY[e.subject]||[9,10,11,12],hs=e.batches.every(b=>/^hsc/i.test(b)),ss=e.batches.every(b=>/^ssc/i.test(b)),f=a.filter(c=>hs?c>=11:ss?c<=10:true);return f.length?f:a}
 const safe=s=>String(s).replace(/[^\w\u0980-\u09FF-]+/g,'_');
+const FN=(...a)=>a.filter(x=>x!=null&&String(x).trim()).map(x=>safe(String(x).trim()).replace(/^_+|_+$/g,'')).filter(Boolean).join('_').slice(0,140),
+tdy=()=>new Date().toLocaleDateString('en-CA'),
+fnExam=e=>FN('Falah','Result-Report',e.subject,e.name,(e.batches||[]).join('-'),e.date),
+fnNotice=(e,k)=>FN('Falah',k==='c'?'Exam-Change-Notice':'Exam-Notice',e.subject,e.name,(e.batches||[]).join('-'),e.date),
+fnStu=t=>FN('Falah','Student-Profile',t.name,'Class-'+t.cls,t.batch,tdy());
 const ymd=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>ymd(new Date());
 const left=d=>Math.round((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5);
 const CN={9:'নবম',10:'দশম',11:'একাদশ',12:'দ্বাদশ'},cn=c=>CN[c]||'–';
@@ -424,7 +429,7 @@ onpopstate=()=>{V=H.pop()||{p:'home'};ED=null;render()};
 const TABS=[['home','Home','home'],['exams','Exams','cal'],['archive','Archive','archive'],['students','Students','users'],['set','Settings','gear']];
 const on=p=>V.p===p||(p==='exams'&&['exam','notice'].includes(V.p))||(p==='students'&&V.p==='stu');
 const menu=o=>{const ov=$('#ov'),dr=$('#dr');if(ov)ov.classList.toggle('open',!!o);if(dr)dr.classList.toggle('open',!!o);document.documentElement.classList.toggle('drawer-open',!!o);document.body.classList.toggle('drawer-open',!!o)};
-const nav=()=>`<nav><span class=br>${logo(40)}<span>${CENTER}</span></span><button class=mb aria-label="menu" onclick="menu(1)">${ic('menu',24)}</button></nav><div class=ov id=ov onclick="menu(0)"></div><aside class="dr" id=dr><div class=dr-brand><div class=dr-brand-copy><b>ফালাহ</b><small>কোচিং সেন্টার</small></div><button class=drx onclick="menu(0)" aria-label="close">${ic('x',17)}</button></div><div class=dr-label>MAIN MENU</div><div class=drl>${TABS.map(([p,t,i],n)=>`<button class="dri ${on(p)?'on':''} ${p==='set'?'settings-link':''}" onclick="tab('${p}')">${ic(i,21)}<span>${t}</span>${on(p)?'<i class=nav-active-dot></i>':''}</button>`).join('')}</div><div class=drf><div class=profile-mini><div class=avatar-placeholder>${ic('users-round',24)}</div><div class=profile-copy><b>Welcome, Fojle</b><small>Founder &amp; Instructor</small></div></div>${sb?`<button class="dri lo" onclick="out()">${ic('out',20)}<span>Log Out</span></button>`:''}</div></aside>`;
+const nav=()=>`<nav><span class=br>${logo(40)}<span>ফালাহ পোর্টাল</span></span><button class=mb aria-label="menu" onclick="menu(1)">${ic('menu',24)}</button></nav><div class=ov id=ov onclick="menu(0)"></div><aside class="dr" id=dr><div class=dr-brand><div class=dr-brand-copy><b>ফালাহ পোর্টাল</b></div><button class=drx onclick="menu(0)" aria-label="close">${ic('x',17)}</button></div><div class=dr-label>MAIN MENU</div><div class=drl>${TABS.map(([p,t,i],n)=>`<button class="dri ${on(p)?'on':''} ${p==='set'?'settings-link':''}" onclick="tab('${p}')">${ic(i,21)}<span>${t}</span>${on(p)?'<i class=nav-active-dot></i>':''}</button>`).join('')}</div><div class=drf><div class=profile-mini><div class=avatar-placeholder>${ic('users-round',24)}</div><div class=profile-copy><b>Welcome, Fojle</b><small>Founder &amp; Instructor</small></div></div>${sb?`<button class="dri lo" onclick="out()">${ic('out',20)}<span>Log Out</span></button>`:''}</div></aside>`;
 function render(){fillBl();const detail=['stu','exam','notice'].includes(V.p);$('#app').innerHTML=nav()+'<main>'+({home:pHome,exams:pExams,archive:pArchive,exam:pExam,notice:pNotice,students:pStudents,stu:pStu,set:pSet}[V.p])()+'</main>';
 if(V.p==='exam')['c','m'].forEach(i=>{const x=$('#'+i);if(x)x.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();if(i==='c'&&$('#m')&&!$('#a').checked&&$('#m').value==='')$('#m').focus();else addRow()}}});if(V.p==='students')list();if(V.p==='archive')arch();tick();fitAll()}
 const dayTxt=n=>n<0?'':n===0?'আজ':n===1?'আগামীকাল':bn(n)+' দিন বাকি';
@@ -496,14 +501,15 @@ if(e){const d=e.rows.length?{}:diff(e,x),ch=Object.keys(d).length>0;if(ch)e.prev
 function resched(){const e=ex();ask('Reschedule exam',[{k:'date',l:'নতুন তারিখ',t:'date'},{k:'time',l:'New start time',t:'time'}],e,x=>{if(!x.date)return'তারিখ দিন।';x.time=x.time||'';if(x.date===e.date&&x.time===(e.time||''))return'তারিখ বা সময় কিছুই বদলায়নি।';e.prev=diff(e,{date:x.date,time:x.time});e.date=x.date;e.time=x.time;save();go('notice',e.id)})}
 function delExam(){sure('এই পরীক্ষা ও এর সব নম্বর মুছে যাবে।',()=>{S.exams=S.exams.filter(e=>e.id!==V.id);save();tab('exams')},'Delete')}
 function card(e,c){const m=e.mcq>0,q=e.cq>0,one=q!==m,fail=c.pres.filter(r=>r.g==='F').length,top=c.n?Math.max(...c.pres.map(r=>r.t)):'–',cls=[...new Set(c.pres.concat(c.abs).map(r=>r.cls).filter(Boolean))].sort((a,b)=>a-b).map(cn).join(', ')||'–',d=bdate(e.date).split(', '),
-cell=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
+cell=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`,
+sx=(k,pa,v,l)=>`<div class="sx ${k}"><span class=sv>${v}</span><span class=sl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${pa}</svg>${l}</span></div>`;
 return `<div class=hd><h1>${CENTER}</h1><div class=orn2><span>${MOTTO}</span></div><div class=rs><span class=rb><i class="rt l"></i><i class="rt r"></i><em>Exam Result Sheet</em></span></div></div><div class=bd><div class=meta>${cell('বিষয়',h(e.subject))}${cell('তারিখ',d[0])}${cell('ক্লাস',cls)}${cell('পূর্ণমান',c.full)}</div>
-<table><tr><th class=rk>অবস্থান</th><th>নাম</th><th>ক্লাস</th>${q?'<th>CQ</th>':''}${m?'<th>MCQ</th>':''}${one?'':'<th>মোট</th>'}<th>গ্রেড</th></tr>`
+<table><tr><th class=rk>অবস্থান</th><th>নাম</th><th>ক্লাস</th>${q?'<th>Written</th>':''}${m?'<th>MCQ</th>':''}${one?'':'<th>মোট</th>'}<th>গ্রেড</th></tr>`
 +c.pres.map(r=>`<tr class="${r.rank<=3&&r.g!=='F'?'g'+r.rank:''}"><td class=rk>${bn(r.rank)}</td><td class=l>${h(r.st.name)}</td><td>${cn(r.cls)}</td>${q?`<td class="${r.cf?'gf':''}">${r.cq}</td>`:''}${m?`<td class="${r.mf?'gf':''}">${r.mcq}</td>`:''}${one?'':`<td><b>${r.t}</b></td>`}<td class="${r.g==='F'?'gf':''}">${r.g}</td></tr>`).join('')
 +c.abs.map(r=>`<tr class=ab><td class=rk>–</td><td class=l>${h(r.st.name)}</td><td>${cn(r.cls)}</td><td class=abt colspan="${q+m+(one?1:2)}">অনুপস্থিত</td></tr>`).join('')
-+`</table><div class=sum><div><b>${c.n}</b>উপস্থিত</div><div><b>${c.abs.length}</b>অনুপস্থিত</div><div><b>${c.n-fail}</b>পাস</div><div><b>${fail}</b>ফেল</div><div><b>${top}</b>সর্বোচ্চ</div></div><div style="display:flex;justify-content:flex-end;margin-top:26px"><div style="text-align:center">${sigImg()}<div style="border-top:1px solid #333;padding:2px 18px;font-size:13px">স্বাক্ষর</div></div></div></div>`}
++`</table><div class=sum>${sx('s1','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',c.n,'উপস্থিত')}${sx('s2','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/>',c.abs.length,'অনুপস্থিত')}${sx('s3','<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',c.n-fail,'পাস')}${sx('s4','<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',fail,'ফেল')}${sx('s5','<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',top,'সর্বোচ্চ')}</div><div style="display:flex;justify-content:flex-end;margin-top:26px"><div style="text-align:center">${sigImg()}<div style="border-top:1px solid #333;padding:2px 18px;font-size:13px">স্বাক্ষর</div></div></div></div>`}
 function pExam(){const e=ex(),c=calc(e),up=!e.rows.length&&e.date>today();
-const svc="saveImg('#card',safe(ex().subject+'-'+ex().date)",
+const svc="saveImg('#card',fnExam(ex())",
 top=`<div class="eh ${V.ei?'open':''}"><div class=ehr><button class=ic onclick="back()">${ic('back')}</button><h2>${h(en(e))}</h2><button class="ic tgl" aria-label="info" onclick="V.ei=!V.ei;this.closest('.eh').classList.toggle('open',V.ei)">${ic('chev',20)}</button></div><div class="ei card"><div class=chips>${e.name?chip('doc',h(e.subject)):''}${chip('cal',fd(e.date))}${e.time?chip('clock',btime(e.time)+' টা'):''}${e.dur?chip('timer',h(bdur(e.dur))):''}${chip('doc','Full marks '+bn(c.full))}</div><div class=mt style="margin-top:6px">Batch: ${e.batches.map(h).join(', ')}</div></div></div>`,
 bar=top+(up?'':`<div class="bar tb tb1"><button class=pr onclick="pdf()">${ic('dl',15)} PDF</button><button onclick="${svc})">${ic('dl',15)} Image</button><button class=ic title="Share" onclick="${svc},1)">${ic('share',17)}</button><button onclick="go('notice',V.id)">${ic('bell',15)} Notice</button><button class=ic onclick="examDlg(ex())">${ic('edit',17)}</button><button class="ic dg" onclick="delExam()">${ic('trash',17)}</button></div>`),head='';
 if(up)return bar+head+`<div class=card><b>Manage upcoming exam</b><p class=mt>${dayTxt(left(e.date))}</p><div class=bar><button class=pr onclick="resched()">${ic('cal',16)} Reschedule</button><button onclick="examDlg(ex())">${ic('edit',16)} Edit details</button><button onclick="go('notice',V.id)">${ic('bell',16)} Notice</button><button class=dg onclick="delExam()">${ic('trash',16)} Delete</button></div></div>`;
@@ -539,8 +545,8 @@ async function saveImg(q,name,share){const c=await shot(q);c.toBlob(b=>{const f=
 async function pdfOf(q,name){const c=await shot(q),d=new jspdf.jsPDF('p','mm','a4'),W=190,Hh=277,fullH=c.height*W/c.width;
 if(fullH<=Hh*1.35){let w=W,hh=fullH;if(hh>Hh){hh=Hh;w=c.width*Hh/c.height}d.addImage(c.toDataURL('image/jpeg',.95),'JPEG',(210-w)/2,10,w,hh)}
 else{const ph=c.width*Hh/W;let y=0;while(y<c.height){const s=document.createElement('canvas');s.width=c.width;s.height=Math.min(ph,c.height-y);s.getContext('2d').drawImage(c,0,y,c.width,s.height,0,0,c.width,s.height);if(y)d.addPage();d.addImage(s.toDataURL('image/jpeg',.95),'JPEG',10,10,W,s.height*W/c.width);y+=ph}}
-d.save(name+'.pdf')}
-const pdf=()=>{const e=ex();return pdfOf('#card',safe(e.subject+'-'+e.date))};
+dl(URL.createObjectURL(d.output('blob')),name+'.pdf')}
+const pdf=()=>pdfOf('#card',fnExam(ex()));
 const WD=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],MN=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const bdate=d=>{const x=new Date(d+'T00:00');return bn(x.getDate())+' '+MN[x.getMonth()]+' '+bn(x.getFullYear())+', '+WD[x.getDay()]};
 const btime=t=>{const[a,m]=t.split(':').map(Number),p=a<4?'রাত':a<6?'ভোর':a<12?'সকাল':a<15?'দুপুর':a<18?'বিকাল':a<20?'সন্ধ্যা':'রাত';return p+' '+bn(a%12||12)+':'+bn(String(m).padStart(2,'0'))};
@@ -560,7 +566,7 @@ if(k==='c'&&hasC(e)){const p=e.prev;if('date' in p)A.push(['cal',ar(p.date&&dd(p
 A.push(['cal',bdate(e.date)]);if(e.time)A.push(['clock',btime(e.time)+' টা']);if(e.dur)A.push(['timer',bdur(e.dur)]);A.push(['doc',bn(tot)+' নম্বর']);return A}
 const mdHtml=s=>h(s).replace(/\*\*(.+?)\*\*/g,'<span class=hl>$1</span>');
 function pNotice(){const e=ex(),k=V.k||(hasC(e)?'c':'n'),n=nbody(e,k),ch=nchips(e,k);
-return `<div class=nth><button class=ic onclick="back()">${ic('back')}</button><i>${ic('bell',22)}</i><h2>${h(en(e))}</h2><div class=nta><button class=ic title="Copy text" onclick="copyN()">${ic('copy',18)}</button><button class=ic title="Download" onclick="saveImg('#ncard','notice-'+safe(ex().subject+'-'+ex().date))">${ic('dl',18)}</button><button class=ic title="Share" onclick="saveImg('#ncard','notice-'+safe(ex().subject+'-'+ex().date),1)">${ic('share',18)}</button></div></div>${hasC(e)?`<div class=ntb><div class=seg><button class="${k==='n'?'on':''}" onclick="V.k='n';render()">Normal notice</button><button class="${k==='c'?'on':''}" onclick="V.k='c';render()">Change notice</button></div></div>`:''}
+return `<div class=nth><button class=ic onclick="back()">${ic('back')}</button><i>${ic('bell',22)}</i><h2>${h(en(e))}</h2><div class=nta><button class=ic title="Copy text" onclick="copyN()">${ic('copy',18)}</button><button class=ic title="Download" onclick="saveImg('#ncard',fnNotice(ex(),'${k}'))">${ic('dl',18)}</button><button class=ic title="Share" onclick="saveImg('#ncard',fnNotice(ex(),'${k}'),1)">${ic('share',18)}</button></div></div>${hasC(e)?`<div class=ntb><div class=seg><button class="${k==='n'?'on':''}" onclick="V.k='n';render()">Normal notice</button><button class="${k==='c'?'on':''}" onclick="V.k='c';render()">Change notice</button></div></div>`:''}
 <div class=fw><div class=fi><div id=ncard><div class=nh><h1>${CENTER}</h1><div class=orn2><span>${MOTTO}</span></div></div><div class=nb><span class=rib>${n.title}</span><p class=np>${mdHtml(n.md)}</p>
 ${k==='c'&&hasC(e)?`<div class=nc>${ch.map(([i,t])=>{const p=t.split(', ');return `<span>${ic(i,15)} ${i==='cal'&&p[1]&&!t.includes('→')?`<div class=dv>${p[0]}<small>${p[1]}</small></div>`:t}</span>`}).join('')}</div>`:''}
 <p class=ne>${NEND}</p><div class=ft><div class=sig>${sigImg()}<div>স্বাক্ষর</div></div></div></div><div class=bot></div></div></div></div>`}
@@ -579,13 +585,41 @@ sure(bn(L.length)+' জনের ক্লাস এক ধাপ উঠবে�
 function lineChart(pts){const W=420,Ht=170,P=28,n=pts.length,X=i=>P+(n>1?i*(W-2*P)/(n-1):(W-2*P)/2),Y=v=>Ht-P-v/100*(Ht-2*P);
 return `<svg viewBox="0 0 ${W} ${Ht}" style="width:100%;height:auto">${[0,50,100].map(g=>`<line x1="${P}" x2="${W-P}" y1="${Y(g)}" y2="${Y(g)}" stroke="#e2e8f0"/><text x="2" y="${Y(g)+4}" font-size="10" fill="#64748b">${g}</text>`).join('')}<polyline fill="none" stroke="#0f766e" stroke-width="3" points="${pts.map((p,i)=>X(i)+','+Y(p)).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p)}" r="4.5" fill="${p<33?'#dc2626':'#0f766e'}"/><text x="${X(i)}" y="${Y(p)-9}" font-size="10" text-anchor="middle" fill="#0f172a">${Math.round(p)}</text>`).join('')}</svg>`}
 const ring=p=>{const r=24,c=2*Math.PI*r,v=p==null?0:Math.max(0,Math.min(100,p));return `<div class=rg><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#ffffff30" stroke-width="6"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${p!=null&&p<33?'#f87171':'#fbbf24'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 32 32)"/></svg><b>${p==null?'–':Math.round(p)+'%'}</b></div>`};
+function pzArea(pts,labs){const W=420,H=200,L=30,R=14,T=26,B=32,n=pts.length,X=i=>L+(n>1?i*(W-L-R)/(n-1):(W-L-R)/2),Y=v=>H-B-Math.max(0,Math.min(100,v))/100*(H-B-T),pp=pts.map((p,i)=>X(i)+','+Y(p)),lx=X(n-1),ly=Y(pts[n-1]),bx=Math.max(28,Math.min(W-28,lx)),by=ly<46?ly+10:ly-30;
+return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block"><defs><linearGradient id="pzg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".35"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></linearGradient></defs>${[0,50,100].map(g=>`<line x1="${L}" x2="${W-R}" y1="${Y(g)}" y2="${Y(g)}" stroke="#e2e8f0" stroke-dasharray="3 4"/><text x="${L-6}" y="${Y(g)+4}" font-size="10" text-anchor="end" fill="#64748b">${g}</text>`).join('')}<polygon points="${X(0)},${H-B} ${pp.join(' ')} ${lx},${H-B}" fill="url(#pzg)"/><polyline fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${pp.join(' ')}"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p)}" r="4.5" fill="#fff" stroke="${p<33?'#dc2626':'#0f766e'}" stroke-width="2.5"/>`).join('')}${(labs||[]).map((t,i)=>n>6&&i%2?'':`<text x="${X(i)}" y="${H-10}" font-size="11" text-anchor="middle" fill="#475569">${t}</text>`).join('')}<rect x="${bx-26}" y="${by}" width="52" height="20" rx="10" fill="#0f766e"/><text x="${bx}" y="${by+14}" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">${Math.round(pts[n-1])}%</text></svg>`}
+function pzSel(i){const D=window.PZ,s=D&&D[i+1],T=document.getElementById('pzT');if(!s||!T)return;T.innerHTML=pzArea(s.p,s.l);document.getElementById('pzC').innerHTML=s.c;document.getElementById('pzI').innerHTML=s.i;document.querySelectorAll('.pz-sel button').forEach((b,j)=>b.classList.toggle('on',j===i+1));document.querySelectorAll('.pz-sr').forEach((r,j)=>r.classList.toggle('on',j===i))}
 function pStu(){const s=st(V.id),E=S.exams.filter(e=>e.rows.some(r=>r.sid===s.id)).sort(byD).map(e=>{const c=calc(e),r=c.pres.find(x=>x.sid===s.id)||c.abs.find(x=>x.sid===s.id);return{e,c,r}}),P=E.filter(x=>!x.r.abs);
 const T=P.reduce((a,x)=>a+x.r.t,0),Fm=P.reduce((a,x)=>a+x.c.full,0),pct=Fm?T/Fm*100:0,fail=P.filter(x=>x.r.g==='F').length,pts=[...P].reverse().map(x=>x.r.t/x.c.full*100),sub={};
 P.forEach(x=>{(sub[x.e.subject]=sub[x.e.subject]||[]).push(x.r.t/x.c.full*100)});
-return `<div class=bar><button class=ic onclick="back()">${ic('back')}</button><div style="flex:1"></div><button class=pr onclick="pdfOf('#pcard',safe('${h(s.name)}'))">${ic('dl',16)} PDF</button><button onclick="saveImg('#pcard',safe('${h(s.name)}'))">${ic('dl',16)} Image</button><button class=ic onclick="editStu('${s.id}')">${ic('edit')}</button>${E.length?'':`<button class="ic dg" onclick="delStu('${s.id}')">${ic('trash')}</button>`}</div>
-<div id=pcard style="background:var(--bg);padding:4px"><div class=pf><div class=pft>${av(s.gender,60,s.cls)}<div class=pfn><h2>${h(s.name)}</h2><div class=pfc><span>${cn(s.cls)} শ্রেণি</span><span>${h(s.batch)}</span>${s.done?'<span>Completed</span>':''}</div></div>${ring(P.length?pct:null)}</div><div class=pfs><div><i style="background:#38bdf8"></i><b>${P.length}</b><span>Exams</span></div><div><i style="background:#4ade80"></i><b>${P.length-fail}</b><span>Passed</span></div><div><i style="background:#f87171"></i><b>${fail}</b><span>Failed</span></div><div><i style="background:#fbbf24"></i><b>${E.length-P.length}</b><span>Absent</span></div></div></div>
-${pts.length?`<div class=card><b>Result trend (%)</b>${lineChart(pts)}</div><div class=card><b>Subject average</b>${Object.entries(sub).map(([k,v])=>{const a=v.reduce((x,y)=>x+y,0)/v.length;return `<div style="margin-top:10px"><div class=bar style="margin:0 0 3px;justify-content:space-between"><span>${h(k)}</span><b>${a.toFixed(0)}%</b></div><div class=bw><i style="width:${a}%;${a<33?'background:#dc2626':''}"></i></div></div>`}).join('')}</div>`:''}
-<h3>Exam history (latest first)</h3>${E.map(({e,c,r})=>`<div class=it onclick="go('exam','${e.id}')"><div><b>${h(en(e))}</b><div class=mt>${esub(e)}${fd(e.date)} · ${cn(r.cls)}</div></div>${r.abs?'<span class=pill>Absent</span>':`<div style="text-align:right"><b>${r.t}/${c.full}</b> · <b style="color:${r.g==='F'?'#dc2626':'#166534'}">${r.g==='F'?'Fail (F)':'Pass ('+r.g+')'}</b><div class=mt>Position ${r.rank}/${c.n}</div></div>`}</div>`).join('')||'<p class=mt>এখনো কোনো পরীক্ষা নেই।</p>'}</div>`}
+const I=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,
+IC_EX='<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+IC_OK='<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+IC_NO='<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
+IC_AB='<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/>',
+IC_UP='<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+IC_AL='<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>',
+GC={'A+':'#16a34a','A':'#22c55e','A-':'#14b8a6','B':'#3b82f6','C':'#8b5cf6','D':'#f59e0b','F':'#ef4444'},
+col=a=>a>=80?'#16a34a':a>=60?'#0f766e':a>=33?'#f59e0b':'#dc2626',
+n=P.length,rate=n?Math.round((n-fail)/n*100):0,ab=E.length-n,
+subs=Object.entries(sub).map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length,v.length]).sort((a,b)=>b[1]-a[1]),
+lastP=pts[pts.length-1],dl=pts.length>1?lastP-pts[pts.length-2]:null,
+best=subs[0],weak=subs.length>1?subs[subs.length-1]:null,topR=n?Math.min(...P.map(x=>x.r.rank)):null,
+gc={};P.forEach(x=>{gc[x.r.g]=(gc[x.r.g]||0)+1});
+const sh=t=>h(Array.from(String(t)).slice(0,8).join('')),CH=d=>d==null?'':`<span class="pz-ch ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(Math.round(d))}%</span>`,chr=[...P].reverse(),
+ser=[{p:pts,l:chr.map(x=>sh(x.e.subject)),c:CH(dl),i:`All subjects · <b>${Math.round(pct)}%</b> overall · ${n} exam${n>1?'s':''}`}].concat(subs.map(([k,a,c])=>{const rr=chr.filter(x=>x.e.subject===k),pp=rr.map(x=>x.r.t/x.c.full*100);return{p:pp,l:rr.map(x=>fd(x.e.date).slice(0,5)),c:CH(pp.length>1?pp[pp.length-1]-pp[pp.length-2]:null),i:`${h(k)} · <b style="color:${col(a)}">${a.toFixed(0)}%</b> avg · ${c} exam${c>1?'s':''}`}})),
+chips=['All',...subs.map(x=>x[0])].map((t,j)=>`<button type=button class="${j?'':'on'}" onclick="pzSel(${j-1})">${j?h(t):'All'}</button>`).join('');
+window.PZ=ser;
+const sc=(k,pa,l,v,chip)=>`<div class="pz-st ${k}"><span class=pz-ic>${I(pa)}</span><div class=pz-l>${l}</div><b>${v}</b><span class=pz-ch>${chip}</span></div>`;
+const wk=[best?`${h(best[0])} is strongest (${Math.round(best[1])}% avg)`:'',topR?`best position #${topR}`:'',dl!=null&&dl>0?`up ${Math.round(dl)}% in last exam`:''].filter(Boolean).join(' · ')||'Keep going!';
+const att=[fail?`${fail} failed exam${fail>1?'s':''}`:'',weak&&weak[1]<60?`${h(weak[0])} is weakest (${Math.round(weak[1])}% avg)`:'',ab?`${ab} absent`:''].filter(Boolean).join(' · ')||'Nothing urgent. Keep it up!';
+const subRows=subs.map(([k,a,c],j)=>`<div class=pz-sr onclick="pzSel(${j})"><i style="background:${col(a)}">${h(Array.from(k)[0]||'')}</i><div class=mid><div class=t><span>${h(k)} <small class=mt>· ${c} exam${c>1?'s':''}</small></span><b style="color:${col(a)}">${a.toFixed(0)}%</b></div><div class=bw><i style="width:${Math.min(100,a)}%;background:${col(a)}"></i></div></div></div>`).join('');
+const hist=E.map(({e,c,r})=>`<div class="it pz-ex" onclick="go('exam','${e.id}')"><span class=pz-gb style="background:${r.abs?'#94a3b8':GC[r.g]||'#64748b'}">${r.abs?'–':r.g}</span><div style="flex:1;min-width:0"><b>${h(en(e))}</b><div class=mt>${esub(e)}${fd(e.date)} · ${cn(r.cls)}</div></div>${r.abs?'<span class=pill>Absent</span>':`<div style="text-align:right"><b>${r.t}/${c.full}</b><div><span class="pill ${r.g==='F'?'bad':'good'}">${r.g==='F'?'Fail':'Pass'}</span> <span class=mt>#${r.rank}/${c.n}</span></div></div>`}</div>`).join('')||'<p class=mt>এখনো কোনো পরীক্ষা নেই।</p>';
+return `<div class=bar><button class=ic onclick="back()">${ic('back')}</button><div style="flex:1"></div><button class=pr onclick="pdfOf('#pcard',fnStu(st('${s.id}')))">${ic('dl',16)} PDF</button><button onclick="saveImg('#pcard',fnStu(st('${s.id}')))">${ic('dl',16)} Image</button><button class=ic onclick="editStu('${s.id}')">${ic('edit')}</button>${E.length?'':`<button class="ic dg" onclick="delStu('${s.id}')">${ic('trash')}</button>`}</div>
+<div id=pcard style="background:var(--bg);padding:4px"><div class=pf><div class=pft>${av(s.gender,60,s.cls)}<div class=pfn><h2>${h(s.name)}</h2><div class=pfc><span>${cn(s.cls)} শ্রেণি</span><span>${h(s.batch)}</span>${s.done?'<span>Completed</span>':''}</div></div>${ring(P.length?pct:null)}</div></div>
+<div class=pz-st4>${sc('a',IC_EX,'Exams',n,'Attended')}${sc('b',IC_OK,'Passed',n-fail,rate+'% pass rate')}${sc('c',IC_NO,'Failed',fail,(n?100-rate:0)+'% of exams')}${sc('d',IC_AB,'Absent',ab,E.length?Math.round(ab/E.length*100)+'% of exams':'–')}</div>
+${n?`<div class="pz-g2 w"><div class=pz-card><div class=pz-h>Result trend <small>% per exam</small><span id=pzC style="margin-left:auto">${ser[0].c}</span></div><div class=pz-sel>${chips}</div><div class=pz-info id=pzI>${ser[0].i}</div><div id=pzT>${pzArea(ser[0].p,ser[0].l)}</div></div><div class=pz-card><div class=pz-h>Subject performance <small>average % · tap to view trend</small></div>${subRows}</div></div>
+<div class=pz-g2 style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"><div class="pz-in ok"><span class=pz-ic>${I(IC_UP)}</span><div><b>What's working</b><p>${wk}</p></div></div><div class="pz-in bad"><span class=pz-ic>${I(IC_AL)}</span><div><b>Needs attention</b><p>${att}</p></div></div></div>`:''}
+<div class=pz-h style="margin:16px 4px 8px">Exam history <small>latest first</small></div>${hist}</div>`}
 function pSet(){return ph('gear','Settings','Batches and backup',`<button onclick="addBatch()">${ic('plus',16)} Batch</button>`)+`<div class=card><b>Batches</b><div>${S.batches.map((b,i)=>`<span class=chip><span style="cursor:pointer" onclick="renBatch(${i})">${h(b)}</span>${S.students.some(s=>s.batch===b)?'':` <b style="cursor:pointer" onclick="rmBatch(${i})">×</b>`}</span>`).join('')||'<span class=mt>এখনো কোনো ব্যাচ নেই।</span>'}</div></div>
 <div class=card><b>Backup</b><div class=bar><button onclick="csv()">${ic('dl',16)} Excel (CSV)</button><button onclick="bk()">${ic('dl',16)} Full backup</button></div><div class=f><span>Restore</span><input type=file accept=".json" onchange="rs(this)"></div></div>
 <p class=mt style="text-align:center;margin-top:18px">Build 2026-12-02-c</p>
@@ -593,11 +627,11 @@ function pSet(){return ph('gear','Settings','Batches and backup',`<button onclic
 function rmBatch(i){sure(S.batches[i]+' ব্যাচ মুছবেন?',()=>{S.batches.splice(i,1);save();render()},'Remove')}
 function addBatch(){ask('Add batch',[{k:'b',l:'Batch',ls:'bl'}],{},x=>{x=x.b.trim();if(!x)return'নাম লিখুন।';if(!S.batches.includes(x))S.batches.push(x);save();render()})}
 function renBatch(i){const old=S.batches[i];ask('Rename batch',[{k:'b',l:'Batch name',ls:'bl'}],{b:old},x=>{const n=x.b.trim();if(!n)return'নাম লিখুন।';if(n===old)return;S.students.forEach(s=>{if(s.batch===old)s.batch=n});S.exams.forEach(e=>{e.batches=[...new Set(e.batches.map(b=>b===old?n:b))]});S.batches=[...new Set(S.batches.map(b=>b===old?n:b))];save();render()})}
-const bk=()=>dl(URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),'falah-backup.json');
+const bk=()=>dl(URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),'Falah_Full-Backup_'+tdy()+'.json');
 function rs(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.exams||!o.students)throw 0;sure('বর্তমান সব ডেটা এই ব্যাকআপ দিয়ে বদলে যাবে।',()=>{S={...S,...o};save();render()},'Restore')}catch(_){notify('এটি সঠিক ব্যাকআপ ফাইল নয়।')}};r.readAsText(f)}
 function csv(){const L=[['তারিখ','বিষয়','শিক্ষার্থী','ক্লাস','ব্যাচ','জেন্ডার','CQ','MCQ','মোট','পূর্ণমান','গ্রেড']];
 S.exams.forEach(e=>{const c=calc(e);[...c.pres,...c.abs].forEach(r=>L.push([e.date,e.subject,r.st.name,cn(r.cls),r.st.batch,r.st.gender,r.cq,r.mcq,r.abs?'অনুপস্থিত':r.t,c.full,r.g]))});
-dl(URL.createObjectURL(new Blob(['\ufeff'+L.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'})),'falah-backup.csv')}
+dl(URL.createObjectURL(new Blob(['\ufeff'+L.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'})),'Falah_All-Exam-Results_'+tdy()+'.csv')}
 const EYE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function loginUI(m,em){$('#app').innerHTML=`<div class=lg><svg class=lbg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id=sk x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b7fb3"/><stop offset=".45" stop-color="#8da6cc"/><stop offset=".62" stop-color="#e9b79a"/><stop offset=".7" stop-color="#9fb2d2"/><stop offset="1" stop-color="#6d86ad"/></linearGradient></defs><rect width="400" height="800" fill="url(#sk)"/><path d="M0 470l60-50 50 30 70-60 60 50 60-40 100 70v330H0z" fill="#7f96bd" opacity=".75"/><path d="M0 520l80-40 70 35 80-55 70 45 100-30v325H0z" fill="#5d78a3"/><path d="M0 600c80-40 150-20 230-45s120-20 170-5v250H0z" fill="#dfe8f5"/><path d="M0 680c90-35 170-10 260-30s100-10 140 0v150H0z" fill="#f4f8fd"/><g fill="#23405f"><path d="M40 560l14 40H26zM40 580l18 46H22zM40 604l22 56H18z"/><path d="M88 600l12 34H76zM88 618l15 40H73z"/></g></svg>
 <form class=gl onsubmit="login();return false"><h1>${CENTER}</h1><p class=sb>রেজাল্ট পোর্টালে লগইন করুন</p>
@@ -821,7 +855,7 @@ document.addEventListener('click',ev=>{
  ['sg','hsr','stSearchResults'].forEach(id=>{const b=document.getElementById(id);if(b&&!b.parentNode.contains(ev.target))b.style.display='none'})});
 
 window.pExam=function(){const e=ex(),c=calc(e),up=!e.rows.length&&e.date>today();
- const svc="saveImg('#card',safe(ex().subject+'-'+ex().date)",
+ const svc="saveImg('#card',fnExam(ex())",
  tbd=up?'':`<div class="tbd"><button onclick="go('notice',V.id)">${ic('bell',17)} Notice</button><button class=pr onclick="pdf()">${ic('dl',17)} PDF</button><button onclick="${svc})">${ic('dl',17)} Image</button><button class=ic title="Share" onclick="${svc},1)">${ic('share',18)}</button><button class=ic onclick="examDlg(ex())">${ic('edit',18)}</button><button class="ic dg" onclick="delExam()">${ic('trash',18)}</button></div>`,
   top=`<div class="eh ${V.ei?'open':''}"><div class=ehr><button class=ic onclick="back()">${ic('back')}</button><h2>${h(e.subject)}</h2>${tbd}<button class="ic tgl" aria-label="info" onclick="V.ei=!V.ei;this.closest('.eh').classList.toggle('open',V.ei)">${ic('chev',20)}</button></div><div class="ei card"><div class=chips>${chip('cal',fd(e.date))}${e.time?chip('clock',btime(e.time)+' টা'):''}${e.dur?chip('timer',h(bdur(e.dur))):''}${chip('doc','Full marks '+bn(c.full))}</div><div class=mt style="margin-top:6px">Batch: ${e.batches.map(h).join(', ')}</div></div></div>`,
  bar=top+(up?'':`<div class="bar tb tb1"><button class=pr onclick="pdf()">${ic('dl',15)} PDF</button><button onclick="${svc})">${ic('dl',15)} Image</button><button class=ic title="Share" onclick="${svc},1)">${ic('share',17)}</button><button onclick="go('notice',V.id)">${ic('bell',15)} Notice</button><button class=ic onclick="examDlg(ex())">${ic('edit',17)}</button><button class="ic dg" onclick="delExam()">${ic('trash',17)}</button></div>`);
@@ -1571,7 +1605,6 @@ if($('nav'))window.render();
 /* নিচের সব ঘর: Kalpurush, ওয়েট ৪৫০ */
 #card td,
 #card td.rk,
-#card td.l,
 #card td.gf,
 #card td b{
   font-family:'Kalpurush',sans-serif!important;
@@ -1584,5 +1617,81 @@ if($('nav'))window.render();
   font-family:'Kalpurush',sans-serif!important;
   font-weight:700!important;
 }
+
+/* শিক্ষার্থীর নাম: Shonar Bangla (না থাকলে Noto Sans Bengali), যুক্তাক্ষর যাতে না ভাঙে */
+#card table td.l{
+  font-family:'Shonar Bangla','ShonarBangla','Noto Sans Bengali','Nirmala UI',sans-serif!important;
+  font-weight:500!important;
+  font-size:23px;
+  line-height:1.3!important;
+  letter-spacing:normal!important;
+  word-spacing:normal!important;
+  font-variant-ligatures:normal;
+  font-kerning:normal;
+}
+
+/* রিপোর্ট কার্ড সামারি বক্স: রঙিন, আইকনসহ, বাংলা সংখ্যা */
+#card .sum{gap:8px;margin-top:16px}
+#card .sum .sx{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  padding:5px 4px 6px;
+  border:1px solid var(--sb);border-top:3px solid var(--sc);border-radius:10px;
+  background:var(--sbg);color:var(--sc);box-shadow:0 2px 6px rgba(11,37,69,.12);
+  font-family:'Shonar Bangla','ShonarBangla','Noto Sans Bengali','Nirmala UI',sans-serif;
+}
+#card .sum .s1{--sc:#0f766e;--sb:#9ad6cf;--sbg:#f0fdfa}
+#card .sum .s2{--sc:#475569;--sb:#cbd5e1;--sbg:#f8fafc}
+#card .sum .s3{--sc:#15803d;--sb:#a7e3b9;--sbg:#f0fdf4}
+#card .sum .s4{--sc:#dc2626;--sb:#f5b5b5;--sbg:#fef2f2}
+#card .sum .s5{--sc:#b45309;--sb:#e2c25a;--sbg:#fffbeb}
+#card .sum .s5{border-top-color:#c9a227}
+#card .sum .sv{font-size:25px;font-weight:700;line-height:1.2;color:var(--sc)}
+#card .sum .sl{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:500;line-height:1.3;color:#1e293b}
+#card .sum .sl svg{width:14px;height:14px;flex:none;display:block;color:var(--sc);position:relative;top:-2px}
+
+/* Student profile dashboard */
+.pz-st4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 12px}
+@media(min-width:760px){.pz-st4{grid-template-columns:repeat(4,1fr)}.pz-g2.w{grid-template-columns:1.4fr 1fr}}
+.pz-st{border:1px solid var(--pb);border-radius:18px;padding:12px;background:linear-gradient(135deg,#fff 35%,var(--pt));box-shadow:0 4px 12px rgba(11,37,69,.06)}
+.pz-st.a{--pc:#3b82f6;--pt:#dbeafe;--pb:#bfdbfe}.pz-st.b{--pc:#16a34a;--pt:#dcfce7;--pb:#bbf7d0}.pz-st.c{--pc:#ef4444;--pt:#fee2e2;--pb:#fecaca}.pz-st.d{--pc:#f59e0b;--pt:#fef3c7;--pb:#fde68a}
+.pz-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#fff;color:var(--pc);box-shadow:0 2px 8px rgba(0,0,0,.08);flex:none}
+.pz-l{font-size:13px;color:#334155;margin-top:8px}
+.pz-st b{display:block;font-size:28px;line-height:1.2;color:#0f172a}
+.pz-ch{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;padding:1px 9px;border-radius:20px;background:#fff;color:var(--pc)}
+.pz-ch.up{background:#dcfce7;color:#166534}.pz-ch.dn{background:#fee2e2;color:#b91c1c}
+.pz-g2{display:grid;grid-template-columns:1fr;gap:12px}
+.pz-card{background:#fff;border:1px solid var(--b);border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(11,37,69,.06)}
+.pz-h{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px}
+.pz-h small{font-weight:500;color:var(--m);font-size:12px}.pz-h .pz-ch{margin:0 0 0 auto}
+.pz-dn{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pz-dn svg{flex:none}
+.pz-lg{flex:1;min-width:130px}.pz-lg div{display:flex;align-items:center;gap:7px;font-size:13px;padding:3px 0}
+.pz-lg i{width:10px;height:10px;border-radius:50%;flex:none}.pz-lg span{margin-left:auto;color:var(--m)}.pz-lg b{color:var(--t)}
+.pz-sr{display:flex;align-items:center;gap:10px;margin-top:12px}
+.pz-sr>i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;flex:none}
+.pz-sr .mid{flex:1;min-width:0}.pz-sr .t{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:4px}
+.pz-in{display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:12px;border:1px solid}
+.pz-in.ok{background:#f0fdf4;border-color:#bbf7d0;--pc:#16a34a}.pz-in.bad{background:#fffbeb;border-color:#fde68a;--pc:#d97706}
+.pz-in b{display:block}.pz-in p{margin:2px 0 0;font-size:13px;color:#475569}
+.pz-sel{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}.pz-sel button{padding:3px 12px;border-radius:20px;font-size:13px;white-space:nowrap;flex:none}.pz-sel button.on{background:var(--p);border-color:var(--p);color:#fff}
+.pz-info{font-size:13px;color:var(--m);margin:0 0 4px}.pz-info b{color:var(--t)}
+.pz-sr{cursor:pointer;border-radius:12px;padding:5px;margin:8px -5px 0}.pz-sr.on{background:#f0fdfa;outline:1px solid #99f6e4}
+.pz-ex{gap:12px}.pz-gb{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none}
+/* ===== Falah navy menu theme: navy bars, pure white text, red Log out ===== */
+html body nav{background:linear-gradient(112deg,#0b2545,#13315c)!important;border-bottom:1px solid rgba(255,255,255,.14)!important;box-shadow:0 6px 20px rgba(8,29,52,.28)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body nav .br,html body nav .br>span{color:#fff!important}
+html body nav .br svg path:nth-of-type(2){fill:#f4f8ff!important}
+html body nav button.mb{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important}
+html body .nl button:not(.lo),html body .nl button:not(.lo) svg{color:#fff!important}
+html body .nl button:not(.lo):hover,html body .nl button:not(.lo).on{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:rgba(255,255,255,.28)!important}
+html body .nl button.lo,html body .nl button.lo svg{color:#fff!important}
+html body .nl button.lo{background:#dc2626!important;border:0!important;font-weight:600!important}
+html body .nl button.lo:hover{background:#b91c1c!important;color:#fff!important}
+html body .dr{background:linear-gradient(180deg,#0b2545,#13315c)!important;color:#fff!important}
+html body .dr-brand-copy b,html body .dr-brand b,html body .dr-label,html body .dr .drx,html body .profile-copy b,html body .profile-copy small,html body .avatar-placeholder{color:#fff!important}
+html body .dri,html body .dri span,html body .dri svg{color:#fff!important}
+html body .dri:hover{background:rgba(255,255,255,.1)!important}
+html body .dri.on{background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.3)!important;box-shadow:none!important;font-weight:600!important}
+html body .dri.lo{background:#dc2626!important;border-color:#dc2626!important;font-weight:600!important}
+html body .dri.lo:hover{background:#b91c1c!important;border-color:#b91c1c!important}
 </style>
 </style>
