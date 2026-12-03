@@ -1763,6 +1763,21 @@ html body .dri.lo:hover{background:#b91c1c!important;border-color:#b91c1c!import
 #card th.sc,#card th.gd{font-size:21px}
 #card td.sc,#card td.gd{font-size:22px}
 </style>
+<style id="falah-desktop-width-align-fix">
+/* Desktop: navbar edges align with main content (1100px max, 18px padding); home grid cannot overflow */
+@media(min-width:900px){
+  nav{
+    padding-left:max(18px,calc((100% - 1100px)/2 + 18px))!important;
+    padding-right:max(18px,calc((100% - 1100px)/2 + 18px))!important;
+  }
+  .nl{margin-right:0!important}
+  .hgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}
+  .hgrid>div,.hgrid .card{min-width:0!important}
+  .hgrid .card{overflow:hidden!important}
+  .hgrid .hx{min-width:0!important;max-width:100%!important}
+  .hgrid .hxm{min-width:0!important;overflow:hidden!important}
+}
+</style>
 <script id="falah-notice-script">
 (function(){
 if(typeof TABS!=='undefined'&&!TABS.some(t=>t[0]==='ntc'))TABS.splice(2,0,['ntc','Notice','bell']);
