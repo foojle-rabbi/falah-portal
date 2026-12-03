@@ -641,7 +641,7 @@ function loginUI(m,em){$('#app').innerHTML=`<div class=lg><svg class=lbg viewBox
 async function login(){const em=$('#em').value.trim(),b=$('#lb');b.disabled=true;b.textContent='অপেক্ষা করুন…';try{await sb.auth.signInWithEmailAndPassword(em,$('#pw').value);boot()}catch(e){loginUI(/credential|password|user-not-found/.test(e.code||e.message)?'ইমেইল বা পাসওয়ার্ড ঠিক নয়।':e.message,em)}}
 async function out(){await sb.auth.signOut();location.reload()}
 async function boot(){if(sb){const u=await new Promise(r=>{const un=sb.auth.onAuthStateChanged(x=>{un();r(x)})});if(!u)return loginUI()}await load();S.exams.forEach(e=>{e.subject=SUB[e.subject]||e.subject});render()}
-const BUILD='2026-12-02-c';let STALE=false;try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&localStorage.getItem('appv')!==BUILD){STALE=true;localStorage.setItem('appv',BUILD);navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))).then(()=>window.caches?caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))):0).catch(()=>{}).then(()=>location.reload())}}catch(_){}
+const BUILD='2026-12-02-d';let STALE=false;try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&localStorage.getItem('appv')!==BUILD){STALE=true;localStorage.setItem('appv',BUILD);navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister()))).then(()=>window.caches?caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))):0).catch(()=>{}).then(()=>location.reload())}}catch(_){}
 if(!STALE&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 boot();
 </script>
@@ -1694,4 +1694,162 @@ html body .dri.on{background:rgba(255,255,255,.18)!important;border-color:rgba(2
 html body .dri.lo{background:#dc2626!important;border-color:#dc2626!important;font-weight:600!important}
 html body .dri.lo:hover{background:#b91c1c!important;border-color:#b91c1c!important}
 </style>
+</style><style id="falah-notice-section">
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap');
+#ncard.nx .np+.np{margin-top:18px}
+#ncard.nx .ft{justify-content:space-between;align-items:flex-end;gap:14px}
+#ncard.nx .pd{font:500 15px/1.5 'Hind Siliguri','Noto Sans Bengali',sans-serif;color:#475569;text-align:left}
+#ncard.nx .pd b{display:block;font-weight:600;font-size:16px;color:#0b2545}
+#ncard.hol{background:#eef8f2}
+#ncard.hol .nh{background:radial-gradient(circle at 85% 0,#2dd4a533,transparent 55%),linear-gradient(135deg,#04382c,#065f46 60%,#0f766e);border-bottom:4px solid #d4a72c;padding:40px 18px 44px}
+#ncard.hol .nh h1{font-family:'Tiro Bangla','Noto Serif Bengali',serif;font-weight:400;font-size:46px;color:#fff;text-shadow:0 2px 10px #0006}
+#ncard.hol .orn2{color:#f6e7a8;font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-size:16px}
+#ncard.hol .orn2:before,#ncard.hol .orn2:after{background:#f6e7a8aa}
+#ncard.hol .nb{margin:22px 22px 18px;border:2px solid #d4a72c;border-radius:16px;background:#fffef9;padding:32px 34px 22px}
+#ncard.hol .rib{background:linear-gradient(180deg,#fff3c4,#e2b93b);color:#064e3b;border:1px solid #9a7b0a;font:700 28px/1.3 'Hind Siliguri','Noto Sans Bengali',sans-serif;padding:8px 38px;margin:-52px auto 26px;box-shadow:0 3px 10px #04382c33}
+#ncard.hol .np{font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-size:22px;line-height:2.05;color:#1f2d27}
+#ncard.hol .hl{color:#b4231a;font-weight:700}
+#ncard.hol .pd{color:#4b6358}#ncard.hol .pd b{color:#064e3b}
+#ncard.hol .sig div{border-top-color:#064e3b;color:#064e3b}
+#ncard.hol .bot{height:10px;background:linear-gradient(90deg,#064e3b,#d4a72c)}
+.ntt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+.ntt button{padding:10px 6px;font-size:13.5px;line-height:1.3;border-radius:12px;white-space:normal;text-align:center}
+.ntt button.on{background:var(--p);border-color:var(--p);color:#fff}
+.ntf .seg{width:100%}.ntf .seg button{flex:1;white-space:normal;line-height:1.3;padding:8px 6px}
+.ntf .row3{display:flex;flex-wrap:wrap;gap:0 12px;align-items:flex-end}.ntf .row3>.f{min-width:0}
+.ntf .row3 .seg button{font-size:12.5px;padding:8px 4px}.ntf .row3 input[type=date]{padding:9px 8px;font-size:14px}
+@media(max-width:640px){.ntf .row3>.f{flex:1 1 100%!important}}
+.ntpg{flex-wrap:wrap;row-gap:10px}.ntpg .ntt{display:grid;grid-template-columns:repeat(3,1fr);flex:1 1 0;min-width:0;margin:0 0 0 14px}.ntpg .ntt button{padding:12px 10px;white-space:nowrap}
+@media(max-width:720px){.ntpg .ntt{flex:1 1 100%;margin:0}.ntpg .ntt button{padding:10px 6px;white-space:normal}}
+.ntq{width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:10px;color:var(--p)}
+.ntn{display:inline-block;font-size:11px;font-weight:600;background:#dcfce7;color:#166534;border-radius:10px;padding:1px 8px;vertical-align:middle}
+.ntp{background:#f8fafc;border:1px solid var(--b);border-radius:12px;padding:12px;font-size:14px;line-height:1.8;white-space:pre-line;margin:10px 0}
+.ntf button.pr{width:100%;padding:12px;border-radius:12px}
 </style>
+<script id="falah-notice-script">
+(function(){
+if(typeof TABS!=='undefined'&&!TABS.some(t=>t[0]==='ntc'))TABS.splice(1,0,['ntc','Notice','bell']);
+try{document.fonts&&document.fonts.load('700 22px "Noto Serif Bengali"')}catch(e){}
+})();
+let NT=null,NTL=false,NTC='e',NTB=false,NTF={d:1,r:'',p:null,fp:null};
+const NTRL={h:'বাড়িতে নাই',s:'অসুস্থতার কারণে',e:'পরীক্ষার কারণে'},NTW=['','এক','দুই','তিন','চার','পাঁচ'];
+const ntT=n=>n.kind==='h'?'বন্ধের নোটিস':'বকেয়া পরিশোধের নোটিস';
+const ntDS=d=>{const x=d?new Date(d+'T00:00'):new Date();return bn(x.getDate())+' '+MN[x.getMonth()]+' '+bn(x.getFullYear())};
+const ntAdd=(d,k)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+k);return ymd(x)};
+const ntWd=d=>WD[new Date(d+'T00:00').getDay()],ntDM=d=>{const x=new Date(d+'T00:00');return bn(x.getDate())+' '+MN[x.getMonth()]};
+const ntPM=d=>{const x=new Date(d+'T00:00');x.setDate(1);x.setMonth(x.getMonth()-1);return MN[x.getMonth()]};
+function ntHP(n){
+  const P=n.date,N=+n.days,d1=ntAdd(P,1),dN=ntAdd(P,N),dr=ntAdd(P,N+1),same=P===today();
+  const rng=N===1?ntWd(d1):N===2?ntWd(d1)+' ও '+ntWd(dN):ntWd(d1)+' থেকে '+ntWd(dN);
+  const S=same?'আগামীকাল':ntWd(d1)+', '+ntDM(d1);
+  const span=N===1?S+(same?' ('+ntWd(d1)+')':''):S+' থেকে পরবর্তী '+NTW[N]+' দিন ('+rng+')';
+  const res=same?'আগামী '+ntWd(dr):ntWd(dr)+', '+ntDM(dr);
+  const pre={h:'আমি বাড়িতে নাই তাই',s:'আমি একটু অসুস্থ তাই',e:S+' আমার পরীক্ষা আছে তাই'}[n.reason]||'';
+  return ['বাচ্চারা, '+(pre?pre+' ':'')+'**'+span+'** কোচিংয়ের সকল কার্যক্রম বন্ধ থাকবে।','**'+res+'** থেকে যথারীতি ক্লাস শুরু হবে।'];
+}
+const ntFP=n=>['বাচ্চারা, যাদের **'+(n.m!=null?MN[n.m]:ntPM(n.date||n.made||today()))+'** মাসের বেতন এখনো বাকি আছে, দয়া করে **৫ তারিখের** মধ্যে পরিশোধ করে দিও।','তাছাড়া যাদের পূর্বের বকেয়া রয়েছে, চেষ্টা করিও এই মাসের মধ্যেই পরিশোধ করে দেওয়ার।'];
+const ntP=n=>n.kind==='h'?ntHP(n):ntFP(n);
+function ntCard(n){
+  return `<div class=fw><div class=fi><div id=ncard class="nx${n.kind==='h'?' hol':''}"><div class=nh><h1>${CENTER}</h1><div class=orn2><span>${MOTTO}</span></div></div><div class=nb><span class=rib>${ntT(n)}</span>${ntP(n).map(p=>`<p class=np>${mdHtml(p)}</p>`).join('')}<div class=ft><div class=pd><small>মুদ্রণের তারিখ:</small><b>${ntDS()}</b></div><div class=sig>${sigImg()}<div>স্বাক্ষর</div></div></div></div><div class=bot></div></div></div></div>`;
+}
+const ntErr=e=>notify('নোটিস সংরক্ষণ/লোড হয়নি: '+(e&&e.code==='permission-denied'?'Firestore Rules-এ "notices" কালেকশনের অনুমতি নেই।':(e&&e.message)||e));
+async function ntLoad(){
+  try{NT=sb?(await sb.db.collection('notices').get()).docs.map(x=>x.data()):JSON.parse(localStorage.getItem('fcc_notices')||'[]')}
+  catch(e){NT=[];ntErr(e)}
+  NT.sort((a,b)=>(b.at||0)-(a.at||0));NTL=false;if(V.p==='ntc')render();
+}
+async function ntPut(n){
+  if(sb)return sb.db.collection('notices').doc(n.id).set(n);
+  localStorage.setItem('fcc_notices',JSON.stringify([n,...(NT||[])]));
+}
+async function ntDel(id){
+  if(sb)return sb.db.collection('notices').doc(id).delete();
+  localStorage.setItem('fcc_notices',JSON.stringify((NT||[]).filter(x=>x.id!==id)));
+}
+async function ntCreate(kind){
+  if(NTB)return;NTB=true;
+  const n={id:uid(),kind,at:Date.now(),made:today()};
+  n.date=NTF.p||today();n.days=NTF.d;n.reason=NTF.r;
+  try{await ntPut(n)}catch(e){NTB=false;return ntErr(e)}
+  NTB=false;NT=[n,...(NT||[])];go('ntc',n.id);
+}
+const ntFeeKey=k=>{const m=/^f-(\d+)-(\d+)$/.exec(k||'');return m?{kind:'f',key:k,y:+m[1],m:+m[2]-1}:null};
+const ntGet=k=>ntFeeKey(k)||(NT||[]).find(x=>x.id===k);
+const ntFeeLabel=n=>MN[n.m]+' '+bn(n.y);
+function ntFeeList(){
+  const t=new Date(),cur=t.getFullYear()*12+t.getMonth(),L=[];
+  for(let k=cur-1;k>=2026*12+10;k--){const y=Math.floor(k/12),m=k%12;L.push({kind:'f',key:'f-'+y+'-'+(m+1),y,m})}
+  return L;
+}
+const ntFN=n=>n.kind==='f'?FN('Falah','Fee-Notice',n.key.slice(2)):FN('Falah','Holiday-Notice',n.made||today());
+function ntCopyN(n){
+  const t=ntT(n)+'\n'+CENTER+'\n\n'+ntP(n).join('\n\n').replace(/\*\*/g,'');
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>notify('কপি হয়েছে')).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');notify('কপি হয়েছে')}catch(e){}a.remove()});
+}
+async function ntDo(act,key){
+  const n=ntGet(key);if(!n)return;
+  if(act==='c')return ntCopyN(n);
+  let host=null;
+  if(!($('#ncard')&&V.id===key)){host=document.createElement('div');host.style.cssText='position:absolute;left:-10000px;top:0;width:760px';host.innerHTML=ntCard(n);document.body.appendChild(host)}
+  try{
+    document.querySelectorAll('#ncard .pd b').forEach(x=>x.textContent=ntDS());
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    await saveImg('#ncard',ntFN(n),act==='s'?1:undefined);
+  }catch(e){notify('ছবি তৈরি হয়নি: '+(e&&e.message||e))}
+  finally{if(host)host.remove()}
+}
+function ntAskDel(){
+  const id=V.id;
+  sure('এই নোটিসটি মুছে ফেলবেন?',async()=>{try{await ntDel(id)}catch(e){return ntErr(e)}NT=(NT||[]).filter(x=>x.id!==id);back()},'মুছুন');
+}
+function ntView(id){
+  const n=ntGet(id);
+  if(!n)return `<div class=nth><button class=ic onclick="back()">${ic('back')}</button><h2>Notice</h2></div>`;
+  const ttl=n.kind==='f'?ntFeeLabel(n):ntT(n);
+  return `<div class=nth><button class=ic onclick="back()">${ic('back')}</button><i>${ic('bell',22)}</i><h2>${ttl}</h2><div class=nta><button class=ic title="Copy text" onclick="ntDo('c','${id}')">${ic('copy',18)}</button><button class=ic title="Download" onclick="ntDo('d','${id}')">${ic('dl',18)}</button><button class=ic title="Share" onclick="ntDo('s','${id}')">${ic('share',18)}</button>${n.kind==='h'?`<button class=ic title="Delete" onclick="ntAskDel()">${ic('trash',18)}</button>`:''}</div></div>`+ntCard(n);
+}
+const ntQs=k=>[['c','copy','Copy text'],['d','dl','Download'],['s','share','Share']].map(([a,i,t])=>`<button type=button class="ic ntq" title="${t}" onclick="event.stopPropagation();ntDo('${a}','${k}')">${ic(i,17)}</button>`).join('');
+function ntRows(kind){
+  if(kind==='f'){
+    const L=ntFeeList();
+    if(!L.length)return `<p class=mt>কোনো নোটিস নেই।</p>`;
+    return L.map((n,i)=>`<div class=it onclick="go('ntc','${n.key}')"><div style="min-width:0"><b>${ntFeeLabel(n)}${i===0?' <span class=ntn>নতুন</span>':''}</b><div class=mt>বেতন বকেয়ার নোটিস</div></div><div class=bar style="margin:0;flex:none;gap:4px">${ntQs(n.key)}</div></div>`).join('');
+  }
+  const L=(NT||[]).filter(n=>n.kind===kind);
+  if(NT===null)return `<p class=mt>অপেক্ষা করুন…</p>`;
+  if(!L.length)return `<p class=mt>কোনো নোটিস নেই।</p>`;
+  return L.map(n=>`<div class=it onclick="go('ntc','${n.id}')"><div style="min-width:0"><b>${ntT(n)}</b><div class=mt>${bn(n.days)} দিন বন্ধ${NTRL[n.reason]?' · '+NTRL[n.reason]:''} · ${fd(n.made)}</div></div><div class=bar style="margin:0;flex:none;gap:4px">${ntQs(n.id)}</div></div>`).join('');
+}
+function pNtc(){
+  if(V.id)return ntView(V.id);
+  const tabs=[['e','পরীক্ষার নোটিস'],['h','বন্ধের নোটিস'],['f','বকেয়ার নোটিস']];
+  let b='';
+  if(NTC==='e'){
+    const L=S.exams.filter(e=>!e.rows.length&&left(e.date)>=0).sort((a,c)=>(a.date+(a.time||'')).localeCompare(c.date+(c.time||'')));
+    b=L.length?L.map(e=>`<div class=it onclick="go('notice','${e.id}')"><div><b>${h(en(e))}</b><div class=mt>${esub(e)}${e.batches.map(h).join(', ')} · ${fd(e.date)}</div></div><div class=bar style="margin:0"><span class=pill>${dayTxt(left(e.date))}</span><span style="color:var(--p)">${ic('bell',18)}</span></div></div>`).join(''):`<p class=mt>কোনো আপকামিং পরীক্ষা নেই।</p>`;
+  }else if(NTC==='h'){
+    const p=NTF.p||today(),pv=ntHP({date:p,days:NTF.d,reason:NTF.r}).join('\n\n').replace(/\*\*/g,'');
+    b=`<div class="card ntf" style="padding:14px"><div class=row3><div class=f style="flex:3 1 250px"><span>কারণ (ঐচ্ছিক)</span><div class=seg>${['h','s','e'].map(k=>`<button type=button class="${NTF.r===k?'on':''}" onclick="NTF.r=NTF.r==='${k}'?'':'${k}';render()">${NTRL[k]}</button>`).join('')}</div></div><div class=f style="flex:2.4 1 220px"><span>কত দিন বন্ধ</span><div class=seg>${[1,2,3,4,5].map(i=>`<button type=button class="${NTF.d===i?'on':''}" onclick="NTF.d=${i};render()">${bn(i)} দিন</button>`).join('')}</div></div><div class=f style="flex:1.3 1 150px"><span>নোটিসের তারিখ</span><input type=date value="${p}" onchange="NTF.p=this.value||null;render()"></div></div><div class=ntp>${h(pv)}</div><button type=button class=pr onclick="ntCreate('h')">তৈরি করুন</button></div><div style="margin-top:12px">${ntRows('h')}</div>`;
+  }else{
+    b=ntRows('f');
+  }
+  return `<div class="pg ntpg"><i>${ic('bell',24)}</i><div><h2>Notice</h2></div><div class=ntt>${tabs.map(([k,t])=>`<button type=button class="${NTC===k?'on':''}" onclick="NTC='${k}';render()">${t}</button>`).join('')}</div></div>`+b;
+}
+(function(){
+  const _r=window.render;
+  window.render=function(){
+    if(V.p!=='ntc')return _r();
+    if(NT===null&&!NTL&&(NTC==='h'||(V.id&&!ntFeeKey(V.id)))){NTL=true;ntLoad()}
+    fillBl();
+    $('#app').innerHTML=nav()+'<main>'+pNtc()+'</main>';
+    tick();fitAll();
+    const n=$('nav');
+    if(n&&!n.querySelector('.nl')){
+      const w=document.createElement('div');w.className='nl';
+      w.innerHTML=TABS.map(([p,t,i])=>`<button class="${on(p)?'on':''}" onclick="tab('${p}')">${ic(i,18)}<span>${t}</span></button>`).join('')+(sb?`<button class=lo onclick="out()">${ic('out',18)}<span>Log out</span></button>`:'');
+      n.insertBefore(w,n.querySelector('.mb'));
+    }
+  };
+  if($('nav'))window.render();
+})();
+</script>
