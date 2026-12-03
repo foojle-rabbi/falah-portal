@@ -114,9 +114,6 @@ nav button.mb{flex:none;flex-direction:row;padding:8px;border:0;background:#ffff
 .pfs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;background:#ffffff14;border-radius:14px;padding:8px 0}.pfs div{display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}.pfs div+div:before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:1px;background:#ffffff26}.pfs i{width:6px;height:6px;border-radius:50%;margin-bottom:2px}.pfs b{font-size:18px;line-height:1.1}.pfs span{font-size:11px;opacity:.85}
 </style><style>
 
-
-
-
 nav{background:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 2px 12px #0b254510;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top))}
 nav .br{display:flex;align-items:center;gap:10px;color:var(--n);margin:0}nav .br>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'LiSirajee','Tiro Bangla',serif;font-weight:400;font-size:23px;line-height:1.25;color:var(--n)}
 nav button.mb{background:#fff;border:1px solid #dfe5ec;color:var(--n);border-radius:12px;padding:9px}
@@ -214,20 +211,11 @@ nav .br{color:#17364c!important}nav .br>span{color:#17364c!important}nav button.
 }
 </style>
 
-
 <style id="home-date-time-typography-fix">
 /* Slightly larger, cleaner Bengali typography for the home date and clock only */
 .h2m span{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif!important;font-size:15px!important}
 @media(max-width:480px){.h2m span{font-size:14px!important}}
 </style>
-
-
-
-
-
-
-
-
 
 <style id="falah-site-compact-desktop-width">
 @media(min-width:900px){#app>main{max-width:1100px!important;padding-left:18px!important;padding-right:18px!important}}
@@ -400,8 +388,6 @@ const fxBar=()=>{const Y=[...new Set(S.exams.map(e=>e.date.slice(0,4)))].sort().
 return `<div class="row frow fxb"><select onchange="FX.y=this.value;render()"><option value="">All years</option>${Y.map(y=>o(FX.y,y,bn(y))).join('')}</select><select onchange="FX.m=this.value;render()"><option value="">All months</option>${MN.map((m,i)=>o(FX.m,String(i+1).padStart(2,'0'),m)).join('')}</select><select onchange="FX.s=this.value;render()"><option value="">All subjects</option>${Sb.map(x=>o(FX.s,x,x)).join('')}</select></div>`};
 const tdyL=()=>S.exams.filter(e=>e.date===today()).sort((a,b)=>(a.time||'').localeCompare(b.time||'')),rec2=()=>[...tdyL(),...taken().filter(e=>e.date!==today())];
 function sm(v){const q=String(v||'').trim().toLowerCase();if(!q)return[];const e=ex(),T=q.split(/\s+/);return S.students.filter(s=>!s.done&&!e.rows.some(r=>r.sid===s.id)&&T.every(t=>(lab(s)+' '+s.gender).toLowerCase().includes(t))).sort((a,b)=>(e.batches.includes(b.batch)-e.batches.includes(a.batch))||a.name.localeCompare(b.name)).slice(0,8)}
-function sug(){const g=$('#sg');if(!g)return;const v=$('#n').value;if(!v.trim()||find(v)){g.innerHTML='';return}const L=sm(v);
-g.innerHTML=L.map(s=>`<button type=button onmousedown="event.preventDefault()" onclick="pickS('${s.id}')">${av(s.gender,28,s.cls)}<span>${h(s.name)} <small>${cn(s.cls)} · ${h(s.batch)}</small></span></button>`).join('')||`<div class=mt style="padding:10px 12px">কোনো মিল নেই — + Student চাপুন</div>`}
 function pickS(id){const g=$('#sg');if(g)g.innerHTML='';$('#n').value=lab(st(id));hint();if($('#a').checked)return addRow();const f=$('#c')||$('#m');f&&f.focus()}
 
 const byD=(a,b)=>(b.date||'').localeCompare(a.date||''),taken=()=>S.exams.filter(e=>e.rows.length).sort(byD),upc=()=>S.exams.filter(e=>!e.rows.length&&e.date!==today()).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))),
@@ -983,7 +969,6 @@ if($('nav'))window.render();
 @media(max-width:380px){.hh .hht-split{align-items:flex-start!important;flex-wrap:wrap!important}.hh .hhd{font-size:11px!important}.hh .stl{grid-template-columns:34px minmax(0,1fr)!important;gap:4px 8px!important;padding:11px 7px!important}.hh .stl .st-icon{width:32px!important;height:32px!important;border-radius:10px!important}.hh .stl b{font-size:20px!important}.hh .stl span{font-size:10px!important}}
 </style>
 
-
 <style id="dashboard-blue-modern-refresh">
 /* Modern, softly dimensional dashboard summary inspired by the supplied blue UI reference */
 .hh{
@@ -1115,8 +1100,6 @@ if($('nav'))window.render();
 }
 </style>
 
-
-
 <style id="falah-mobile-drawer-close-before-heading">
 /* Place the close button before the coaching-center heading in the same centered row. */
 @media (max-width:760px){
@@ -1125,102 +1108,6 @@ if($('nav'))window.render();
   .dr-brand-copy{order:1!important;flex:1 1 auto!important}
 }
 </style>
-
-
-<style id="falah-desktop-navbar-horizontal-spacing">
-/* Desktop only: align the navbar's outer items with the .hh card edges.
-   The main content is centered at a maximum width of 1180px with 16px inner padding. */
-@media (min-width:900px){
-  nav{
-    padding-left:max(16px,calc((100vw - 1260px)/2 + 16px))!important;
-    padding-right:max(16px,calc((100vw - 1260px)/2 + 16px))!important;
-  }
-}
-</style>
-
-
-<style id="falah-desktop-navbar-neutral-glass-only">
-/* Desktop-only: keep the glass treatment without the heavy dark fill. */
-@media (min-width:900px){
-  nav{
-    background:linear-gradient(112deg,rgba(255,255,255,.68) 0%,rgba(239,247,252,.58) 54%,rgba(230,243,249,.62) 100%)!important;
-    border-bottom:1px solid rgba(148,178,199,.30)!important;
-    box-shadow:0 8px 24px rgba(37,75,105,.09),inset 0 1px 0 rgba(255,255,255,.82)!important;
-    -webkit-backdrop-filter:blur(22px) saturate(165%)!important;
-    backdrop-filter:blur(22px) saturate(165%)!important;
-  }
-  nav .br,nav .br>span{color:#17364c!important}
-  .nl button:not(.lo){color:#526b7e!important}
-  .nl button:not(.lo):hover{
-    color:#17364c!important;background:rgba(220,235,245,.58)!important;
-    border-color:rgba(148,178,199,.28)!important;
-  }
-  .nl button:not(.lo).on{
-    color:#075e59!important;background:rgba(94,234,212,.25)!important;
-    border-color:rgba(13,148,136,.32)!important;
-    box-shadow:0 4px 14px rgba(13,90,85,.10),inset 0 1px 0 rgba(255,255,255,.78)!important;
-    -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
-  }
-  .nl button.lo{color:#a34b4b!important}
-  .nl button.lo:hover{background:rgba(255,235,235,.68)!important;color:#8f3030!important}
-}
-</style>
-
-</body>
-<style id="falah-desktop-navbar-soft-glass-readable-active">
-/* Final desktop-only override: softer tinted glass and a clearly readable active page. */
-@media (min-width:900px){
-  nav{
-    background:linear-gradient(112deg,rgba(213,231,244,.78) 0%,rgba(226,239,248,.72) 54%,rgba(207,229,239,.76) 100%)!important;
-    border-bottom:1px solid rgba(113,151,178,.32)!important;
-    box-shadow:0 7px 22px rgba(37,75,105,.10),inset 0 1px 0 rgba(255,255,255,.88)!important;
-    -webkit-backdrop-filter:blur(22px) saturate(155%)!important;
-    backdrop-filter:blur(22px) saturate(155%)!important;
-  }
-  nav .br,nav .br>span{color:#17364c!important}
-  .nl button:not(.lo){color:#38566d!important}
-  .nl button:not(.lo):hover{
-    color:#17364c!important;background:rgba(255,255,255,.62)!important;
-    border-color:rgba(116,157,185,.34)!important;
-  }
-  .nl button:not(.lo).on{
-    color:#064e49!important;background:rgba(153,235,218,.76)!important;
-    border-color:rgba(13,148,136,.48)!important;
-    box-shadow:0 3px 12px rgba(13,90,85,.13),inset 0 1px 0 rgba(255,255,255,.88)!important;
-    -webkit-backdrop-filter:blur(14px) saturate(150%)!important;
-    backdrop-filter:blur(14px) saturate(150%)!important;
-    font-weight:750!important;
-  }
-  .nl button:not(.lo).on svg{color:#064e49!important}
-  .nl button.lo{color:#9b4545!important}
-  .nl button.lo:hover{background:rgba(255,238,238,.76)!important;color:#853333!important}
-}
-</style>
-
-
-<style id="falah-desktop-navbar-yellow-hover-underline">
-/* Desktop-only: replace the hover glass fill with the original-style gold underline. */
-@media (min-width:900px){
-  .nl button:not(.lo)::after{
-    content:""!important;display:block!important;position:absolute!important;
-    left:50%!important;bottom:4px!important;width:0!important;height:3px!important;
-    border:0!important;border-radius:999px!important;background:#d9a82b!important;
-    box-shadow:0 0 7px rgba(217,168,43,.32)!important;
-    transform:translateX(-50%)!important;opacity:1!important;
-    transition:width .22s ease!important;pointer-events:none!important;
-  }
-  .nl button:not(.lo):hover{
-    color:#fff!important;background:transparent!important;
-    border-color:transparent!important;box-shadow:none!important;
-    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-    transform:translateY(-1px)!important;
-  }
-  .nl button:not(.lo):hover::after{width:24px!important}
-  .nl button:not(.lo).on::after{width:0!important}
-}
-</style>
-
-</html>
 
 <style id="falah-mobile-drawer-heading-close-alignment-v2">
 /* Hide the section label, retain its breathing room, and align the close control in the brand row. */
@@ -1234,7 +1121,6 @@ if($('nav'))window.render();
   .drl{padding-top:21px!important}
 }
 </style>
-
 
 <style id="falah-desktop-navbar-active-and-page-transition">
 /* Desktop-only: clearer active navigation and a gentle page-entry animation.
@@ -1279,36 +1165,6 @@ if($('nav'))window.render();
 }
 </style>
 
-
-<style id="falah-desktop-navbar-dark-glass-color">
-/* Desktop-only: give the navbar a distinct deep-navy glass surface.
-   Preserve the teal active-page highlight and all mobile styling. */
-@media (min-width:900px){
-  nav{
-    background:linear-gradient(112deg,rgba(10,31,58,.94) 0%,rgba(19,48,77,.91) 54%,rgba(18,61,78,.90) 100%)!important;
-    border-bottom:1px solid rgba(174,211,232,.28)!important;
-    box-shadow:0 8px 24px rgba(8,29,52,.16),inset 0 1px 0 rgba(255,255,255,.13)!important;
-    -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
-    backdrop-filter:blur(18px) saturate(155%)!important;
-  }
-  nav .br,nav .br>span{color:#f4f8ff!important}
-  .nl button:not(.lo){color:#d2e0ed!important}
-  .nl button:not(.lo):hover{
-    color:#fff!important;
-    background:rgba(255,255,255,.12)!important;
-    border-color:rgba(220,239,250,.18)!important;
-  }
-  .nl button:not(.lo).on{
-    color:#075e59!important;
-    background:rgba(94,234,212,.23)!important;
-    border-color:rgba(94,234,212,.42)!important;
-    box-shadow:0 4px 14px rgba(4,20,35,.18),inset 0 1px 0 rgba(255,255,255,.48)!important;
-  }
-  .nl button.lo{color:#ffc6c6!important}
-  .nl button.lo:hover{background:rgba(255,225,225,.13)!important;color:#ffe3e3!important}
-}
-</style>
-
 <style id="falah-desktop-navbar-dark-glass-hover-active-final">
 /* Keep the dark glass navbar; active navigation uses the same highlight as hover. */
 @media (min-width:900px){
@@ -1344,7 +1200,6 @@ if($('nav'))window.render();
 }
 
 .hgrid .hx>.pill.good{font-weight:600;background:#dcfce7;color:#15803d}
-
 
 .hxd.bt{font-family:'Playfair Display',Georgia,serif;gap:1px}.hxd.bt span{font-size:15px;font-weight:700;font-variant-numeric:lining-nums;letter-spacing:.02em;opacity:1;line-height:1.15;white-space:nowrap}.hxd.bt.sp span{font-size:10px;letter-spacing:0}.it>.hxd{margin-right:2px}
 
@@ -1559,12 +1414,8 @@ if($('nav'))window.render();
 /* report card: bold "অবস্থান" header; CQ/MCQ and grade values in normal weight */
 #card th.rk{font-weight:700}
 #card td.gf{font-weight:400}
+</style>
 <style id="falah-clean-title">
-/* দুই পাশের লাইন/ডায়মন্ড পুরোপুরি বন্ধ */
-#card .rs span.rb .rt,
-#card .rs span.rb:before,
-#card .rs span.rb:after{display:none!important;content:none!important}
-
 #card .rs{margin:10px 0 0;text-align:center}
 #card .rs span.rb{position:relative;display:inline-block;margin:0}
 
@@ -1686,7 +1537,7 @@ html body .dri.on{background:rgba(255,255,255,.18)!important;border-color:rgba(2
 html body .dri.lo{background:#dc2626!important;border-color:#dc2626!important;font-weight:600!important}
 html body .dri.lo:hover{background:#b91c1c!important;border-color:#b91c1c!important}
 </style>
-</style><style id="falah-notice-section">
+<style id="falah-notice-section">
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap');
 #ncard.nx .np+.np{margin-top:18px}
 #ncard.nx .ft{justify-content:space-between;align-items:flex-end;gap:14px}
@@ -1908,3 +1759,5 @@ function pNtc(){
   if($('nav'))window.render();
 })();
 </script>
+</body>
+</html>
