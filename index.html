@@ -1146,74 +1146,75 @@ if($('nav'))window.render();
   .drl{padding-top:21px!important}
 }
 
-/* ===== falah-desktop-navbar-active-and-page-transition ===== */
-/* Desktop-only: clearer active navigation and a gentle page-entry animation.
-   Mobile navigation and drawer styles remain untouched. */
+/* ===== falah-desktop-navbar (desktop >=900px: layout, spacing, hover/active motion, page-enter animation) ===== */
+/* Colors, background and text colors of the navbar come from the later theme blocks. */
 @media (min-width:900px){
-  .nl{align-items:center!important;gap:6px!important}
+  .nl{
+    align-items:center!important;
+    gap:6px!important;
+  }
   .nl button{
-    position:relative!important;isolation:isolate!important;overflow:hidden!important;
-    display:inline-flex!important;align-items:center!important;justify-content:center!important;
-    gap:8px!important;padding:10px 15px 12px!important;min-height:42px!important;
-    border:1px solid transparent!important;border-radius:11px!important;
-    background:transparent!important;color:#617386!important;
+    position:relative!important;
+    isolation:isolate!important;
+    overflow:hidden!important;
+    gap:8px!important;
+    padding:10px 15px 12px!important;
+    min-height:42px!important;
+    border:1px solid transparent!important;
+    border-radius:11px!important;
     font-weight:550!important;
     transition:color .22s ease,background .22s ease,border-color .22s ease,transform .22s ease!important;
   }
-  .nl button svg{color:currentColor!important;transition:transform .22s ease!important}
-  .nl button:not(.lo):hover{
-    color:#17364c!important;background:#edf4fa!important;
-    border-color:#e2ebf3!important;transform:translateY(-1px)!important;
+  .nl button svg{
+    transition:transform .22s ease!important;
   }
-  .nl button:not(.lo):hover svg{transform:translateY(-1px)!important}
+  .nl button:not(.lo):hover svg{
+    transform:translateY(-1px)!important;
+  }
   .nl button:not(.lo).on{
-    color:#075e59!important;
-    background:rgba(20,184,166,.17)!important;
-    border-color:rgba(13,148,136,.34)!important;
-    box-shadow:0 3px 12px rgba(13,148,136,.13),inset 0 1px 0 rgba(255,255,255,.72)!important;
-    -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
-    font-weight:700!important;
+    -webkit-backdrop-filter:blur(12px)!important;
   }
-  .nl button:not(.lo)::after{display:none!important;content:none!important}
-  .nl button.lo{margin-left:5px!important;color:#a34b4b!important}
-  .nl button.lo:hover{background:#fff1f1!important;color:#8f3030!important}
-
+  .nl button:not(.lo)::after{
+    display:none!important;
+  }
+  .nl button.lo{
+    margin-left:5px!important;
+  }
   @keyframes falahDesktopPageEnter{
-    from{opacity:0;transform:translateY(9px)}
-    to{opacity:1;transform:translateY(0)}
+    from{
+      opacity:0;
+      transform:translateY(9px);
+    }
+    to{
+      opacity:1;
+      transform:translateY(0);
+    }
   }
-  #app>main{animation:falahDesktopPageEnter .32s cubic-bezier(.2,.7,.2,1) both}
+  #app>main{
+    animation:falahDesktopPageEnter .32s cubic-bezier(.2,.7,.2,1) both;
+  }
 }
 @media (prefers-reduced-motion:reduce){
-  @media (min-width:900px){#app>main{animation:none!important}.nl button,.nl button::after{transition:none!important}}
+  @media (min-width:900px){
+    #app>main{
+      animation:none!important;
+    }
+    .nl button,.nl button::after{
+      transition:none!important;
+    }
+  }
 }
-
-/* ===== falah-desktop-navbar-dark-glass-hover-active-final ===== */
-/* Keep the dark glass navbar; active navigation uses the same highlight as hover. */
 @media (min-width:900px){
   nav{
-    background:linear-gradient(112deg,rgba(10,31,58,.94) 0%,rgba(19,48,77,.91) 54%,rgba(18,61,78,.90) 100%)!important;
-    border-bottom:1px solid rgba(174,211,232,.28)!important;
-    box-shadow:0 8px 24px rgba(8,29,52,.16),inset 0 1px 0 rgba(255,255,255,.13)!important;
     -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
-    backdrop-filter:blur(18px) saturate(155%)!important;
   }
-  nav .br,nav .br>span{color:#f4f8ff!important}
-  .nl button:not(.lo){color:#d2e0ed!important}
-  .nl button:not(.lo):hover,
-  .nl button:not(.lo).on{
-    color:#fff!important;
-    background:rgba(255,255,255,.12)!important;
-    border-color:rgba(220,239,250,.18)!important;
+  .nl button:not(.lo):hover, .nl button:not(.lo).on{
     box-shadow:inset 0 1px 0 rgba(255,255,255,.10)!important;
     -webkit-backdrop-filter:blur(14px)!important;
     backdrop-filter:blur(14px)!important;
     font-weight:700!important;
     transform:translateY(-1px)!important;
   }
-  .nl button:not(.lo).on svg{color:#fff!important}
-  .nl button.lo{color:#ffc6c6!important}
-  .nl button.lo:hover{background:rgba(255,225,225,.13)!important;color:#ffe3e3!important}
 }
 
 /* ===== falah-mobile-logo-dark-override ===== */
