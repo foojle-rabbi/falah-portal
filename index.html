@@ -480,6 +480,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.clos
 function arcDD(k,cur,all,list){return `<div class="arc-s arc-dd ${cur?'on':''}"><button type=button class=arc-b><span>${h((list.find(x=>x[0]===cur)||[0,all])[1])}</span></button><div class=arc-dl><button type=button class="${cur?'':'cur'}" data-k="${k}" data-v="">${all}</button>${list.map(([v,l])=>`<button type=button class="${v===cur?'cur':''}" data-k="${k}" data-v="${h(v)}">${h(l)}</button>`).join('')}</div></div>`}
 function stuReset(){F.g=F.c=F.b=F.cb='';render()}
 function archReset(){FX.y=FX.m=FX.s='';F.ab='';F.so='new';render()}
+var ARCO=false;
 function pArchive(){
  const EM=['January','February','March','April','May','June','July','August','September','October','November','December'],
  Y=[...new Set(S.exams.map(e=>e.date.slice(0,4)))].sort().reverse(),
@@ -487,7 +488,7 @@ function pArchive(){
  dd=arcDD,
  chips=[[FX.y,'y'],[FX.m&&EM[+FX.m-1],'m'],[FX.s,'s'],[F.ab,'ab']].filter(x=>x[0]).map(([t,k])=>`<span>${h(t)} <b onclick="archSet('${k}','')">×</b></span>`).join(''),
  n=[FX.y,FX.m,FX.s,F.ab].filter(Boolean).length;
- return ph('archive','','',`<div class=arc>
+ return ph('archive','Archive','',`<button type=button class="arct${ARCO?' on':''}" aria-expanded="${ARCO?'true':'false'}" onclick="ARCO=!ARCO;render()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Filter${n?`<b>${n}</b>`:''}</button><div class="arc${ARCO?' open':''}">
  <div class=arc-row>
  <div class=arc-sort>${SORTS.map(([k,t,i])=>`<button type=button class="${F.so===k?'on':''}" title="${t}" aria-label="${t}" onclick="archSet('so','${k}')">${ic(i,18)}</button>`).join('')}</div>
  ${dd('y',FX.y,'All years',Y.map(y=>[y,y]))}
@@ -1661,6 +1662,23 @@ html body .dri.lo:hover{background:#b91c1c!important;border-color:#b91c1c!import
 .pgx>button.pr{flex:none;white-space:nowrap;padding:9px 12px;font-size:13px}
 .mrn{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mrs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---- mobile Archive: filters hidden behind a toggle on the header line ---- */
+.arct{display:none}
+@media(max-width:760px){
+.pg:has(>.arc)>div:not([style]):not(.arc){display:block}
+.pg:has(>.arc) .arct{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none;height:40px;padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap}
+.arct.on{background:#ccfbf1;border-color:#0f766e;color:#0f766e}
+.arct b{background:#0f766e;color:#fff;border-radius:10px;min-width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px}
+.pg>.arc{display:none}
+.pg>.arc.open{display:block;flex:1 1 100%;order:3}
+}
+/* ---- mobile Archive: keep filter dropdown lists inside the screen ---- */
+@media(max-width:640px){
+.arc-row .arc-dd:nth-child(even) .arc-dl{left:0;right:auto}
+.arc-row .arc-dd:nth-child(odd) .arc-dl{left:auto;right:0}
+.arc-row .arc-dl{max-width:min(300px,calc(100vw - 40px))}
+.arc-row .arc-dl button{white-space:normal}
+}
 </style>
 
 <script id="falah-notice-script">
@@ -1772,7 +1790,7 @@ function pNtc(){
   let b='';
   if(NTC==='e'){
     const L=S.exams.filter(e=>!e.rows.length&&left(e.date)>=0).sort((a,c)=>(a.date+(a.time||'')).localeCompare(c.date+(c.time||'')));
-    b=L.length?L.map(e=>`<div class=it onclick="go('notice','${e.id}')"><div><b>${h(en(e))}</b><div class=mt>${esub(e)}${e.batches.map(h).join(', ')} · ${fd(e.date)}</div></div><div class=bar style="margin:0"><span class=pill>${dayTxt(left(e.date))}</span><span style="color:var(--p)">${ic('bell',18)}</span></div></div>`).join(''):`<p class=mt>কোনো আপকামিং পরীক্ষা নেই।</p>`;
+    b=L.length?L.map(e=>`<div class=it onclick="go('notice','${e.id}')"><div style="flex:1;min-width:0"><b>${h(en(e))}</b><div class=mt>${esub(e)}${e.batches.map(h).join(', ')} · ${fd(e.date)}</div></div><div class=bar style="margin:0;flex:none;flex-wrap:nowrap;align-items:center;gap:10px"><span class=pill style="white-space:nowrap">${dayTxt(left(e.date))}</span><span style="color:var(--p);display:grid;place-items:center">${ic('bell',20)}</span></div></div>`).join(''):`<p class=mt>কোনো আপকামিং পরীক্ষা নেই।</p>`;
   }else if(NTC==='h'){
     const p=NTF.p||today(),pv=ntHP({date:p,days:NTF.d,reason:NTF.r}).join('\n\n').replace(/\*\*/g,'');
     b=`<div class="card ntf" style="padding:14px"><div class=row3><div class=f style="flex:3 1 250px"><span>কারণ (ঐচ্ছিক)</span><div class=seg>${['h','s','e'].map(k=>`<button type=button class="${NTF.r===k?'on':''}" onclick="NTF.r=NTF.r==='${k}'?'':'${k}';render()">${NTRL[k]}</button>`).join('')}</div></div><div class=f style="flex:2.4 1 220px"><span>কত দিন বন্ধ</span><div class=seg>${[1,2,3,4,5].map(i=>`<button type=button class="${NTF.d===i?'on':''}" onclick="NTF.d=${i};render()">${bn(i)} দিন</button>`).join('')}</div></div><div class=f style="flex:1.3 1 150px"><span>নোটিশের তারিখ</span><input type=date value="${p}" onchange="NTF.p=this.value||null;render()"></div></div><div class=ntp>${h(pv)}</div><button type=button class=pr onclick="ntCreate('h')">তৈরি করুন</button></div><div style="margin-top:12px">${ntRows('h')}</div>`;
