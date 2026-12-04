@@ -401,8 +401,8 @@ const byName=v=>S.students.filter(s=>!s.done&&s.name.trim().toLowerCase()===v.tr
 const ex=()=>S.exams.find(e=>e.id===V.id);
 const en=e=>e.name||e.subject,esub=e=>e.name?h(e.subject)+' · ':'',sn=e=>e.name?`${e.name} (${e.subject})`:e.subject;
 const fx=e=>(!FX.y||e.date.slice(0,4)===FX.y)&&(!FX.m||e.date.slice(5,7)===FX.m)&&(!FX.s||e.subject===FX.s),fxOn=()=>FX.y||FX.m||FX.s;
-const fxBar=()=>{const Y=[...new Set(S.exams.map(e=>e.date.slice(0,4)))].sort().reverse(),Sb=[...new Set(S.exams.map(e=>e.subject))].sort((a,b)=>a.localeCompare(b)),o=(v,x,l)=>`<option value="${h(x)}" ${v===x?'selected':''}>${h(l)}</option>`;
-return `<div class="row frow fxb"><select onchange="FX.y=this.value;render()"><option value="">All years</option>${Y.map(y=>o(FX.y,y,bn(y))).join('')}</select><select onchange="FX.m=this.value;render()"><option value="">All months</option>${MN.map((m,i)=>o(FX.m,String(i+1).padStart(2,'0'),m)).join('')}</select><select onchange="FX.s=this.value;render()"><option value="">All subjects</option>${Sb.map(x=>o(FX.s,x,x)).join('')}</select></div>`};
+const fxBar=()=>{const Y=[...new Set(S.exams.map(e=>e.date.slice(0,4)))].sort().reverse(),Sb=[...new Set(S.exams.map(e=>e.subject))].sort((a,b)=>a.localeCompare(b));
+return `<div class="arc-row fxar fxb">${arcDD('y',FX.y,'All years',Y.map(y=>[y,bn(y)]))}${arcDD('m',FX.m,'All months',MN.map((m,i)=>[String(i+1).padStart(2,'0'),m]))}${arcDD('s',FX.s,'All subjects',Sb.map(x=>[x,x]))}</div>`};
 const tdyL=()=>S.exams.filter(e=>e.date===today()).sort((a,b)=>(a.time||'').localeCompare(b.time||'')),rec2=()=>[...tdyL(),...taken().filter(e=>e.date!==today())];
 function sm(v){const q=String(v||'').trim().toLowerCase();if(!q)return[];const e=ex(),T=q.split(/\s+/);return S.students.filter(s=>!s.done&&!e.rows.some(r=>r.sid===s.id)&&T.every(t=>(lab(s)+' '+s.gender).toLowerCase().includes(t))).sort((a,b)=>(e.batches.includes(b.batch)-e.batches.includes(a.batch))||a.name.localeCompare(b.name)).slice(0,8)}
 function pickS(id){const g=$('#sg');if(g)g.innerHTML='';$('#n').value=lab(st(id));hint();if($('#a').checked)return addRow();const f=$('#c')||$('#m');f&&f.focus()}
@@ -1679,6 +1679,12 @@ html body .dri.lo:hover{background:#b91c1c!important;border-color:#b91c1c!import
 .arc-row .arc-dl{max-width:min(300px,calc(100vw - 40px))}
 .arc-row .arc-dl button{white-space:normal}
 }
+/* ---- Exams page filters: same look as Archive, 3 in one row ---- */
+.arc-row.fxar{flex-wrap:nowrap}
+.arc-row.fxar .arc-s{flex:1 1 0;min-width:0}
+.arc-row.fxar .arc-b{font-size:13.5px;padding:0 24px 0 10px}
+.arc-row.fxar .arc-dd:nth-child(1) .arc-dl,.arc-row.fxar .arc-dd:nth-child(2) .arc-dl{left:0;right:auto}
+.arc-row.fxar .arc-dd:nth-child(3) .arc-dl{left:auto;right:0}
 </style>
 
 <script id="falah-notice-script">
