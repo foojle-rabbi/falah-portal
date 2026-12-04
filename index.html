@@ -467,8 +467,12 @@ function pExamsDesktop(){
 }
 function pExams(){
  if(window.matchMedia&&window.matchMedia('(min-width: 900px)').matches)return pExamsDesktop();
- const on=fxOn(),R=rec2().filter(fx),U=upc().filter(fx);
- return ph('cal','Exams',U.length+' upcoming · '+R.length+' recent',`<button class=pr onclick="examDlg()">${ic('plus',16)} New exam</button>`)+fxBar()+`<h3>${ic('clock')} Recent</h3>`+(R.slice(0,on?999:4).map(exRow).join('')||'<p class=mt>এখনো কোনো পরীক্ষার ফল নেই।</p>')+(!on&&R.length>4?`<button onclick="tab('archive')">See more (${R.length-4}) →</button>`:'')+`<h3>${ic('cal')} Upcoming</h3>`+(U.map(upRow).join('')||'<p class=mt>কোনো আসন্ন পরীক্ষা নেই।</p>')}
+ const T=today(),on=fxOn(),R=taken().filter(fx),U=upc().filter(e=>e.date>T).filter(fx),
+ mRow=(e,t,c,bell)=>`<div class=it onclick="go('exam','${e.id}')">${e.rows.length?fxBT(e):''}<div style="flex:1;min-width:0"><b class=mrn>${h(en(e))}</b><div class="mt mrs">${esub(e)}${e.batches.map(h).join(', ')}</div></div>${t||bell?`<div class=bar style="margin:0;flex-wrap:nowrap;flex:none">${t?`<span class="pill ${c||''}">${t}</span>`:''}${bell?`<button class=ic onclick="event.stopPropagation();go('notice','${e.id}')">${ic('bell',16)}</button>`:''}</div>`:''}</div>`,
+ IN=[...tdyL().filter(e=>!e.rows.length).map(e=>mRow(e,'আজ','good',1)),...S.exams.filter(e=>!e.rows.length&&e.date<T).sort(byD).map(e=>mRow(e,'Pending','warn',1))],
+ UP=U.map(e=>{const n=left(e.date);return mRow(e,n>=0?dayTxt(n):'',n===0?'good':'',1)}),
+ RC=R.slice(0,on?999:4).map(e=>mRow(e,e.date===T?'আজ':'','good',0));
+ return ph('cal','Exams','',`<button class=pr onclick="examDlg()">${ic('plus',16)} New exam</button>`).replace('<div class=pg>','<div class="pg pgx">')+fxBar()+`<h3>${ic('edit')} Input Result</h3>`+(IN.join('')||'<p class=mt>ফল ইনপুট দেওয়ার মতো কোনো পরীক্ষা নেই।</p>')+`<h3>${ic('cal')} Upcoming</h3>`+(UP.join('')||'<p class=mt>কোনো আসন্ন পরীক্ষা নেই।</p>')+`<h3>${ic('clock')} Recent</h3>`+(RC.join('')||'<p class=mt>এখনো কোনো পরীক্ষার ফল নেই।</p>')+(!on&&R.length>4?`<button onclick="tab('archive')">See more (${R.length-4}) →</button>`:'')}
 /* ===== 7. ARCHIVE PAGE ===== */
 const SORTS=[['new','Newest','clock'],['old','Oldest','cal'],['most','Most students','users']];
 function archSet(k,v){if(k==='y'||k==='m'||k==='s')FX[k]=v;else F[k]=v;render()}
@@ -1650,6 +1654,13 @@ html body .dri.lo:hover{background:#b91c1c!important;border-color:#b91c1c!import
   .hgrid .hx{min-width:0!important;max-width:100%!important}
   .hgrid .hxm{min-width:0!important;overflow:hidden!important}
 }
+/* ---- mobile Exams header: icon + title + New exam on one line ---- */
+.pgx{flex-wrap:nowrap!important;gap:10px!important}
+.pgx>div:nth-of-type(1){min-width:0}
+.pgx p{font-size:12px;line-height:1.35}
+.pgx>button.pr{flex:none;white-space:nowrap;padding:9px 12px;font-size:13px}
+.mrn{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 
 <script id="falah-notice-script">
