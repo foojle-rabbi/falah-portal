@@ -465,6 +465,7 @@ function pExamsDesktop(){
  `<div class=hgrid><div>${box('Input Result',input.length,input.join(''),'No exams need result entry.')}${box('Upcoming Exams',up.length,up.map(e=>item(e,enDay(left(e.date)))).join(''),'No upcoming exams.')}</div>
  <div>${box('Recent Results',rec.length,rec.map(res).join(''),'No results yet.')}</div></div>`;
 }
+var EXO=false;
 function pExams(){
  if(window.matchMedia&&window.matchMedia('(min-width: 900px)').matches)return pExamsDesktop();
  const T=today(),on=fxOn(),R=taken().filter(fx),U=upc().filter(e=>e.date>T).filter(fx),
@@ -472,7 +473,7 @@ function pExams(){
  IN=[...tdyL().filter(e=>!e.rows.length).map(e=>mRow(e,'আজ','good',1)),...S.exams.filter(e=>!e.rows.length&&e.date<T).sort(byD).map(e=>mRow(e,'Pending','warn',1))],
  UP=U.map(e=>{const n=left(e.date);return mRow(e,n>=0?dayTxt(n):'',n===0?'good':'',1)}),
  RC=R.slice(0,on?999:4).map(e=>mRow(e,e.date===T?'আজ':'','good',0));
- return ph('cal','Exams','',`<button class=pr onclick="examDlg()">${ic('plus',16)} New exam</button>`).replace('<div class=pg>','<div class="pg pgx">')+fxBar()+`<h3>${ic('edit')} Input Result</h3>`+(IN.join('')||'<p class=mt>ফল ইনপুট দেওয়ার মতো কোনো পরীক্ষা নেই।</p>')+`<h3>${ic('cal')} Upcoming</h3>`+(UP.join('')||'<p class=mt>কোনো আসন্ন পরীক্ষা নেই।</p>')+`<h3>${ic('clock')} Recent</h3>`+(RC.join('')||'<p class=mt>এখনো কোনো পরীক্ষার ফল নেই।</p>')+(!on&&R.length>4?`<button onclick="tab('archive')">See more (${R.length-4}) →</button>`:'')}
+ return ph('cal','Exams','',`<button type=button class="arct${EXO?' on':''}" aria-label="Filter" aria-expanded="${EXO?'true':'false'}" onclick="EXO=!EXO;render()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>${[FX.y,FX.m,FX.s].filter(Boolean).length?`<b>${[FX.y,FX.m,FX.s].filter(Boolean).length}</b>`:''}</button><button class=pr onclick="examDlg()">${ic('plus',16)} New exam</button>`).replace('<div class=pg>','<div class="pg pgx">')+(EXO?fxBar():'')+`<h3>${ic('edit')} Input Result</h3>`+(IN.join('')||'<p class=mt>ফল ইনপুট দেওয়ার মতো কোনো পরীক্ষা নেই।</p>')+`<h3>${ic('cal')} Upcoming</h3>`+(UP.join('')||'<p class=mt>কোনো আসন্ন পরীক্ষা নেই।</p>')+`<h3>${ic('clock')} Recent</h3>`+(RC.join('')||'<p class=mt>এখনো কোনো পরীক্ষার ফল নেই।</p>')+(!on&&R.length>4?`<button onclick="tab('archive')">See more (${R.length-4}) →</button>`:'')}
 /* ===== 7. ARCHIVE PAGE ===== */
 const SORTS=[['new','Newest','clock'],['old','Oldest','cal'],['most','Most students','users']];
 function archSet(k,v){if(k==='y'||k==='m'||k==='s')FX[k]=v;else F[k]=v;render()}
@@ -1697,6 +1698,11 @@ html body .dri.lo:hover{background:#b91c1c!important;border-color:#b91c1c!import
 .arc-row.stu-row .arc-dd:nth-child(odd) .arc-dl{left:0;right:auto}
 .arc-row.stu-row .arc-dd:nth-child(even) .arc-dl{left:auto;right:0}
 }
+/* ---- mobile Exams: filters hidden behind a toggle on the header line ---- */
+.pgx .arct{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-left:auto;flex:none;height:40px;min-width:40px;padding:0 10px;border-radius:12px}
+.pgx .arct.on{background:#ccfbf1;border-color:#0f766e;color:#0f766e}
+.pgx .arct b{background:#0f766e;color:#fff;border-radius:10px;min-width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px}
+.pgx>button.pr{margin-left:0}
 </style>
 
 <script id="falah-notice-script">
