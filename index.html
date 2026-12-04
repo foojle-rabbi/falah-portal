@@ -588,8 +588,9 @@ ${k==='c'&&hasC(e)?`<div class=nc>${ch.map(([i,t])=>{const p=t.split(', ');retur
 async function copyN(){const e=ex(),k=V.k||(hasC(e)?'c':'n'),n=nbody(e,k),t='📢 '+n.title+'\n'+CENTER+'\n\n'+n.md.replace(/\*\*/g,'')+'\n\n'+NEND;
 try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}notify('কপি হয়েছে।')}
 /* ===== 11. STUDENTS LIST PAGE ===== */
+var STUO=false;
 function pStudents(){const o=(v,x,l)=>`<option value="${h(x)}" ${v==x?'selected':''}>${h(l||x)}</option>`;
-return ph('users','Students','',`<div class=stu-arc><div class="arc-row stu-row">${arcDD('g',F.g,'All genders',['ছেলে','মেয়ে'].map(x=>[x,x]))}${arcDD('c',String(F.c||''),'All classes',[9,10,11,12].map(c=>[String(c),CN[c]]))}${arcDD('b',F.b,'All batches',S.batches.map(b=>[b,b]))}${arcDD('cb',F.cb,'All coaching',[...new Set(S.students.map(x=>x.cb).filter(Boolean))].sort().map(x=>[x,x]))}<button type=button class=arc-rs title="Reset" aria-label="Reset" ${F.g||F.c||F.b||F.cb?'':'disabled'} onclick="stuReset()">${ic('x',16)}</button></div></div><button class="pr stu-new" onclick="addStu()">${ic('plus',16)} New</button>`)+`<div class="hhs student-search"><input id=stSearch placeholder="শিক্ষার্থী খুঁজুন…" autocomplete=off value="${h(F.q)}" oninput="F.q=this.value;window.list()"></div><p class=mt id=cnt></p><div id=sl></div>`}
+return ph('users','Students','',`<button type=button class="arct${STUO?' on':''}" aria-label="Filter" aria-expanded="${STUO?'true':'false'}" onclick="STUO=!STUO;render()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>${[F.g,F.c,F.b,F.cb].filter(Boolean).length?`<b>${[F.g,F.c,F.b,F.cb].filter(Boolean).length}</b>`:''}</button><div class="stu-arc${STUO?' open':''}"><div class="arc-row stu-row">${arcDD('g',F.g,'All genders',['ছেলে','মেয়ে'].map(x=>[x,x]))}${arcDD('c',String(F.c||''),'All classes',[9,10,11,12].map(c=>[String(c),CN[c]]))}${arcDD('b',F.b,'All batches',S.batches.map(b=>[b,b]))}${arcDD('cb',F.cb,'All coaching',[...new Set(S.students.map(x=>x.cb).filter(Boolean))].sort().map(x=>[x,x]))}<button type=button class=arc-rs title="Reset" aria-label="Reset" ${F.g||F.c||F.b||F.cb?'':'disabled'} onclick="stuReset()">${ic('x',16)}</button></div></div><button class="pr stu-new" onclick="addStu()">${ic('plus',16)} New</button>`)+`<div class="hhs student-search"><input id=stSearch placeholder="শিক্ষার্থী খুঁজুন…" autocomplete=off value="${h(F.q)}" oninput="F.q=this.value;window.list()"></div><p class=mt id=cnt></p><div id=sl></div>`}
 function list(){const L=S.students.filter(s=>(!F.g||s.gender===F.g)&&(!F.c||s.cls==F.c)&&(!F.b||s.batch===F.b)&&(!F.cb||s.cb===F.cb)&&F.q.toLowerCase().split(/\s+/).filter(Boolean).every(t=>(s.name+' '+cn(s.cls)+' '+s.batch+' '+s.gender).toLowerCase().includes(t))).sort((a,b)=>a.name.localeCompare(b.name));
 $('#cnt').textContent=L.length+' students';$('#sl').innerHTML=L.map(s=>`<div class=it onclick="go('stu','${s.id}')">${av(s.gender,40,s.cls)}<div style="flex:1"><b>${h(s.name)}</b><div class=mt>${cn(s.cls)} · ${h(s.batch)}${s.done?' · Completed':''}</div></div></div>`).join('')||'<p class=mt>কেউ নেই।</p>'}
 const stuFields=[{k:'name',l:'Name'},{k:'gender',l:'Gender',t:'sel',o:['ছেলে','মেয়ে']},{k:'cls',l:'Class',t:'sel',o:[9,10,11,12],n:CN},{k:'batch',l:'Batch',ls:'bl'},{k:'cb',l:'Coaching Batch (optional)'}];
@@ -1685,6 +1686,17 @@ html body .dri.lo:hover{background:#b91c1c!important;border-color:#b91c1c!import
 .arc-row.fxar .arc-b{font-size:13.5px;padding:0 24px 0 10px}
 .arc-row.fxar .arc-dd:nth-child(1) .arc-dl,.arc-row.fxar .arc-dd:nth-child(2) .arc-dl{left:0;right:auto}
 .arc-row.fxar .arc-dd:nth-child(3) .arc-dl{left:auto;right:0}
+/* ---- mobile Students: filters hidden behind a toggle on the header line ---- */
+@media(max-width:760px){
+.pg:has(>.stu-arc) .arct{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-left:auto;flex:none;height:40px;min-width:40px;padding:0 10px;border-radius:12px}
+.pg:has(>.stu-arc) .stu-new{margin-left:0}
+.pg>.stu-arc{display:none}
+.pg>.stu-arc.open{display:block}
+}
+@media(max-width:640px){
+.arc-row.stu-row .arc-dd:nth-child(odd) .arc-dl{left:0;right:auto}
+.arc-row.stu-row .arc-dd:nth-child(even) .arc-dl{left:auto;right:0}
+}
 </style>
 
 <script id="falah-notice-script">
