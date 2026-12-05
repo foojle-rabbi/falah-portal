@@ -518,8 +518,8 @@ function card(e,c){const m=e.mcq>0,q=e.cq>0,one=q!==m,fail=c.pres.filter(r=>r.g=
 cell=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`,
 sx=(k,pa,v,l)=>`<div class="sx ${k}"><span class=sv>${v}</span><span class=sl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${pa}</svg>${l}</span></div>`;
 return `<div class=hd><h1>${CENTER}</h1><div class=orn2><span>${MOTTO}</span></div><div class=rs><span class=rb><i class="rt l"></i><i class="rt r"></i><em>Exam Result Sheet</em></span></div></div><div class=bd><div class=meta>${cell('বিষয়',h(e.subject))}${cell('তারিখ',d[0])}${cell('ক্লাস',cls)}${cell('পূর্ণমান',c.full)}</div>
-<table><tr><th class=rk>অবস্থান</th><th>নাম</th><th class=cc>ক্লাস</th>${q?'<th class=sc>Written</th>':''}${m?'<th class=sc>MCQ</th>':''}${one?'':'<th>মোট</th>'}<th class=gd>গ্রেড</th></tr>`
-+c.pres.map(r=>`<tr class="${r.rank<=3&&r.g!=='F'?'g'+r.rank:''}"><td class=rk>${bn(r.rank)}</td><td class=l>${h(r.st.name)}</td><td class=cc>${cn(r.cls)}</td>${q?`<td class="${r.cf?'gf ':''}sc">${r.cq}</td>`:''}${m?`<td class="${r.mf?'gf ':''}sc">${r.mcq}</td>`:''}${one?'':`<td><b>${r.t}</b></td>`}<td class="${r.g==='F'?'gf ':''}gd">${r.g}</td></tr>`).join('')
+<table><tr><th class=rk>অবস্থান</th><th>নাম</th><th class=cc>ক্লাস</th>${q?'<th class=sc>Written</th>':''}${m?'<th class=sc>MCQ</th>':''}${one?'':'<th class=tt>মোট</th>'}<th class=gd>গ্রেড</th></tr>`
++c.pres.map(r=>`<tr class="${r.rank<=3&&r.g!=='F'?'g'+r.rank:''}"><td class=rk>${bn(r.rank)}</td><td class=l>${h(r.st.name)}</td><td class=cc>${cn(r.cls)}</td>${q?`<td class="${r.cf?'gf ':''}sc">${r.cq}</td>`:''}${m?`<td class="${r.mf?'gf ':''}sc">${r.mcq}</td>`:''}${one?'':`<td class=tt><b>${r.t}</b></td>`}<td class="${r.g==='F'?'gf ':''}gd">${r.g}</td></tr>`).join('')
 +c.abs.map(r=>`<tr class=ab><td class=rk>–</td><td class=l>${h(r.st.name)}</td><td class=cc>${cn(r.cls)}</td><td class=abt colspan="${q+m+(one?1:2)}">অনুপস্থিত</td></tr>`).join('')
 +`</table><div class=sum>${sx('s1','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',c.n,'উপস্থিত')}${sx('s2','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/>',c.abs.length,'অনুপস্থিত')}${sx('s3','<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',c.n-fail,'পাস')}${sx('s4','<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',fail,'ফেল')}${sx('s5','<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',top,'সর্বোচ্চ')}</div><div style="display:flex;justify-content:flex-end;margin-top:26px"><div style="text-align:center">${sigImg()}<div style="border-top:1px solid #333;padding:2px 18px;font-size:13px">স্বাক্ষর</div></div></div></div>`}
 function pExam(){const e=ex(),c=calc(e),up=!e.rows.length&&e.date>today();
@@ -1703,6 +1703,59 @@ html body .dri.lo:hover{background:#b91c1c!important;border-color:#b91c1c!import
 .pgx .arct.on{background:#ccfbf1;border-color:#0f766e;color:#0f766e}
 .pgx .arct b{background:#0f766e;color:#fff;border-radius:10px;min-width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px}
 .pgx>button.pr{margin-left:0}
+
+/* ===== falah-card-fonts-v2 ===== */
+/* মেটা কার্ড (বিষয়/তারিখ/ক্লাস/পূর্ণমান): Noto Sans Bengali */
+#card .meta,
+#card .meta span,
+#card .meta b{
+  font-family:'Noto Sans Bengali',sans-serif!important;
+}
+#card .meta span{font-weight:400!important}
+#card .meta b{font-weight:700!important}
+
+/* পুরো টেবিল: Shonar Bangla */
+#card table,
+#card table th,
+#card table td,
+#card table td.l,
+#card table td.rk,
+#card table td.cc,
+#card table td.sc,
+#card table td.gd,
+#card table td.gf,
+#card table td.abt,
+#card table td b{
+  font-family:'Shonar Bangla','ShonarBangla','Noto Sans Bengali','Nirmala UI',sans-serif!important;
+  font-weight:400!important;
+}
+/* হেডার রো বোল্ড */
+#card table th,
+#card table th.rk,
+#card table th.cc,
+#card table th.sc,
+#card table th.gd{
+  font-weight:700!important;
+}
+/* Written ও গ্রেড কলাম বোল্ড */
+#card table td.sc,
+#card table td.gd{
+  font-weight:700!important;
+}
+
+/* ===== falah-card-fonts-v3 ===== */
+/* Written/MCQ কলামে স্ক্রল বার আসা বন্ধ (.sc এর overflow-x:auto বাতিল) */
+#card th.sc,#card td.sc{overflow:visible!important;overflow-x:visible!important}
+/* অবস্থান হেডার ও সব টেবিল ঘর: Shonar Bangla (বাড়তি specificity) */
+html body #card table th,
+html body #card table th.rk,
+html body #card table td.rk{
+  font-family:'Shonar Bangla','ShonarBangla','Noto Sans Bengali','Nirmala UI',sans-serif!important;
+}
+/* মোট কলাম বোল্ড */
+html body #card table th.tt,
+html body #card table td.tt,
+html body #card table td.tt b{font-weight:700!important}
 </style>
 
 <script id="falah-notice-script">
