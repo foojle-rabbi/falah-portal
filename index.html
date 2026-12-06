@@ -1919,5 +1919,15 @@ function pNtc(){
   if($('nav'))window.render();
 })();
 </script>
+<style id="falah-mobile-marks-fix">
+/* মোবাইলে Written/MCQ ঘরের ভেতরের padding অনেক বেশি ছিল (92px + 50px), তাই লেখার জায়গাই থাকত না */
+@media(max-width:640px){
+.amk-i input{padding-left:64px!important;padding-right:40px!important;min-width:0;font-size:16px}
+.amk-i input#m{padding-left:50px!important}
+.amk-i .amk-lb{left:12px;font-size:12.5px}
+.amk-i .amk-u{right:10px;font-size:12.5px}
+}
+@media(max-width:400px){.amk-r2{grid-template-columns:1fr!important}}
+</style>
 </body>
 </html>
